@@ -1,0 +1,189 @@
+---
+// src/pages/cong-cu/huong-nha.astro
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Tra Cứu Hướng Nhà Theo Bát Trạch - Mệnh Lý">
+  <div class="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    
+    {/* Tiêu đề trang */}
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+        Tra Cứu Hướng Nhà <span class="text-primary-600 dark:text-primary-400">Phong Thủy</span>
+      </h1>
+      <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
+        Xác định hướng Cát (Sinh Khí, Thiên Y) và hướng Hung (Tuyệt Mệnh, Ngũ Quỷ) dựa trên năm sinh và giới tính của gia chủ.
+      </p>
+    </div>
+
+    {/* Khu vực Form nhập liệu */}
+    <div class="bg-white dark:bg-gray-800 p-6 sm:p-10 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 transition-colors duration-300">
+      <form id="huongNhaForm" class="space-y-8">
+        
+        {/* Input: Năm sinh */}
+        <div>
+          <label for="birthYear" class="block text-base font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Năm sinh (Âm lịch)
+          </label>
+          <input 
+            type="number" 
+            id="birthYear" 
+            name="birthYear" 
+            min="1900" 
+            max="2100" 
+            required 
+            placeholder="VD: 1990" 
+            class="w-full px-5 py-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all text-lg" 
+          />
+        </div>
+
+        {/* Input: Giới tính (Sử dụng Radio Button để có UX tốt hơn) */}
+        <div>
+          <label class="block text-base font-medium text-gray-700 dark:text-gray-300 mb-3">
+            Giới tính của gia chủ
+          </label>
+          <div class="flex space-x-8">
+            <label class="flex items-center cursor-pointer group">
+              <input type="radio" name="gender" value="male" required class="w-6 h-6 text-primary-600 border-gray-300 focus:ring-primary-500 dark:bg-gray-900 dark:border-gray-600 cursor-pointer">
+              <span class="ml-3 text-lg text-gray-700 dark:text-gray-300 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Nam</span>
+            </label>
+            <label class="flex items-center cursor-pointer group">
+              <input type="radio" name="gender" value="female" required class="w-6 h-6 text-primary-600 border-gray-300 focus:ring-primary-500 dark:bg-gray-900 dark:border-gray-600 cursor-pointer">
+              <span class="ml-3 text-lg text-gray-700 dark:text-gray-300 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Nữ</span>
+            </label>
+          </div>
+        </div>
+
+        {/* Nút Submit */}
+        <button 
+          type="submit" 
+          class="w-full py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-primary-500/30 text-lg flex justify-center items-center"
+        >
+          <span>Xem Kết Quả Bát Trạch</span>
+        </button>
+      </form>
+    </div>
+
+    {/* Khu vực hiển thị kết quả (Ẩn đi cho đến khi form được submit) */}
+    <div id="resultArea" class="hidden mt-10 p-8 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-inner">
+      <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">Kết quả luận giải</h3>
+      <div id="resultContent" class="text-gray-700 dark:text-gray-300 space-y-4">
+        {/* Dữ liệu tính toán sẽ được chèn vào đây thông qua JavaScript */}
+      </div>
+    </div>
+
+  </div>
+</Layout>
+<script>
+  // Chạy script sau khi giao diện đã tải xong
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('huongNhaForm');
+    const resultArea = document.getElementById('resultArea');
+    const resultContent = document.getElementById('resultContent');
+
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        // Ngăn chặn form tải lại trang
+        e.preventDefault();
+        
+        // 1. Lấy dữ liệu người dùng nhập
+        const year = parseInt((document.getElementById('birthYear') as HTMLInputElement).value);
+        const genderElement = document.querySelector('input[name="gender"]:checked') as HTMLInputElement;
+        
+        if (!year || !genderElement) return;
+        const gender = genderElement.value;
+
+        // 2. Thuật toán tính Cung Phi (Modulo 9)
+        let r = year % 9;
+        if (r === 0) r = 9;
+        
+        let cungSo;
+        if (gender === 'male') {
+            cungSo = 11 - r;
+            if (cungSo > 9) cungSo -= 9;
+            if (cungSo === 5) cungSo = 2; // Quy tắc: Nam cung 5 (Trung cung) -> Khôn
+        } else {
+            cungSo = 4 + r;
+            if (cungSo > 9) cungSo -= 9;
+            if (cungSo === 5) cungSo = 8; // Quy tắc: Nữ cung 5 (Trung cung) -> Cấn
+        }
+
+        // 3. Cơ sở dữ liệu Bát Trạch
+        const cungMang = {
+            1: { ten: 'Khảm', hanh: 'Thủy', nhom: 'Đông Tứ Mệnh' },
+            2: { ten: 'Khôn', hanh: 'Thổ', nhom: 'Tây Tứ Mệnh' },
+            3: { ten: 'Chấn', hanh: 'Mộc', nhom: 'Đông Tứ Mệnh' },
+            4: { ten: 'Tốn', hanh: 'Mộc', nhom: 'Đông Tứ Mệnh' },
+            6: { ten: 'Càn', hanh: 'Kim', nhom: 'Tây Tứ Mệnh' },
+            7: { ten: 'Đoài', hanh: 'Kim', nhom: 'Tây Tứ Mệnh' },
+            8: { ten: 'Cấn', hanh: 'Thổ', nhom: 'Tây Tứ Mệnh' },
+            9: { ten: 'Ly', hanh: 'Hỏa', nhom: 'Đông Tứ Mệnh' }
+        };
+
+        const batTrach = {
+            'Càn': { cat: { 'Sinh Khí': 'Tây', 'Thiên Y': 'Đông Bắc', 'Diên Niên': 'Tây Nam', 'Phục Vị': 'Tây Bắc' }, hung: { 'Tuyệt Mệnh': 'Nam', 'Ngũ Quỷ': 'Đông', 'Lục Sát': 'Bắc', 'Họa Hại': 'Đông Nam' } },
+            'Khảm': { cat: { 'Sinh Khí': 'Đông Nam', 'Thiên Y': 'Đông', 'Diên Niên': 'Nam', 'Phục Vị': 'Bắc' }, hung: { 'Tuyệt Mệnh': 'Tây Nam', 'Ngũ Quỷ': 'Đông Bắc', 'Lục Sát': 'Tây Bắc', 'Họa Hại': 'Tây' } },
+            'Cấn': { cat: { 'Sinh Khí': 'Tây Nam', 'Thiên Y': 'Tây Bắc', 'Diên Niên': 'Tây', 'Phục Vị': 'Đông Bắc' }, hung: { 'Tuyệt Mệnh': 'Đông Nam', 'Ngũ Quỷ': 'Bắc', 'Lục Sát': 'Đông', 'Họa Hại': 'Nam' } },
+            'Chấn': { cat: { 'Sinh Khí': 'Nam', 'Thiên Y': 'Bắc', 'Diên Niên': 'Đông Nam', 'Phục Vị': 'Đông' }, hung: { 'Tuyệt Mệnh': 'Tây', 'Ngũ Quỷ': 'Tây Bắc', 'Lục Sát': 'Đông Bắc', 'Họa Hại': 'Tây Nam' } },
+            'Tốn': { cat: { 'Sinh Khí': 'Bắc', 'Thiên Y': 'Nam', 'Diên Niên': 'Đông', 'Phục Vị': 'Đông Nam' }, hung: { 'Tuyệt Mệnh': 'Đông Bắc', 'Ngũ Quỷ': 'Tây Nam', 'Lục Sát': 'Tây', 'Họa Hại': 'Tây Bắc' } },
+            'Ly': { cat: { 'Sinh Khí': 'Đông', 'Thiên Y': 'Đông Nam', 'Diên Niên': 'Bắc', 'Phục Vị': 'Nam' }, hung: { 'Tuyệt Mệnh': 'Tây Bắc', 'Ngũ Quỷ': 'Tây', 'Lục Sát': 'Tây Nam', 'Họa Hại': 'Đông Bắc' } },
+            'Khôn': { cat: { 'Sinh Khí': 'Đông Bắc', 'Thiên Y': 'Tây', 'Diên Niên': 'Tây Bắc', 'Phục Vị': 'Tây Nam' }, hung: { 'Tuyệt Mệnh': 'Bắc', 'Ngũ Quỷ': 'Đông Nam', 'Lục Sát': 'Nam', 'Họa Hại': 'Đông' } },
+            'Đoài': { cat: { 'Sinh Khí': 'Tây Bắc', 'Thiên Y': 'Tây Nam', 'Diên Niên': 'Đông Bắc', 'Phục Vị': 'Tây' }, hung: { 'Tuyệt Mệnh': 'Đông', 'Ngũ Quỷ': 'Nam', 'Lục Sát': 'Đông Nam', 'Họa Hại': 'Bắc' } }
+        };
+
+        const phongThuy = cungMang[cungSo as keyof typeof cungMang];
+        const huong = batTrach[phongThuy.ten as keyof typeof batTrach];
+
+        // 4. Render HTML kết quả
+        let html = `
+          <div class="mb-8 p-6 bg-primary-50 dark:bg-gray-800 rounded-xl border border-primary-100 dark:border-gray-700 text-center shadow-sm">
+            <p class="text-lg text-gray-700 dark:text-gray-300">Gia chủ sinh năm <strong>${year}</strong> (${gender === 'male' ? 'Nam' : 'Nữ'})</p>
+            <p class="text-3xl font-bold text-primary-600 dark:text-primary-400 mt-2">Cung ${phongThuy.ten} - Hành ${phongThuy.hanh}</p>
+            <p class="text-xl font-semibold text-gray-800 dark:text-gray-200 mt-2">${phongThuy.nhom}</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Khu vực Hướng Cát -->
+            <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-xl border border-green-200 dark:border-green-800 shadow-sm hover:shadow-md transition-shadow">
+              <h4 class="text-xl font-bold text-green-700 dark:text-green-400 mb-5 border-b border-green-200 dark:border-green-800 pb-3 flex items-center">
+                <span class="mr-2">✨</span> 4 Hướng Cát (Nên chọn)
+              </h4>
+              <ul class="space-y-4">
+                ${Object.entries(huong.cat).map(([ten, huongNha]) => `
+                  <li class="flex justify-between items-center">
+                    <span class="font-medium text-green-800 dark:text-green-300 text-lg">${ten}</span>
+                    <span class="px-4 py-1.5 bg-green-200 dark:bg-green-800 text-green-900 dark:text-green-100 rounded-lg font-bold shadow-sm">${huongNha}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Khu vực Hướng Hung -->
+            <div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-xl border border-red-200 dark:border-red-800 shadow-sm hover:shadow-md transition-shadow">
+              <h4 class="text-xl font-bold text-red-700 dark:text-red-400 mb-5 border-b border-red-200 dark:border-red-800 pb-3 flex items-center">
+                <span class="mr-2">⚠️</span> 4 Hướng Hung (Cần tránh)
+              </h4>
+              <ul class="space-y-4">
+                ${Object.entries(huong.hung).map(([ten, huongNha]) => `
+                  <li class="flex justify-between items-center">
+                    <span class="font-medium text-red-800 dark:text-red-300 text-lg">${ten}</span>
+                    <span class="px-4 py-1.5 bg-red-200 dark:bg-red-800 text-red-900 dark:text-red-100 rounded-lg font-bold shadow-sm">${huongNha}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        // Đổ dữ liệu vào giao diện và hiển thị
+        if(resultContent && resultArea) {
+            resultContent.innerHTML = html;
+            resultArea.classList.remove('hidden');
+            
+            // Cuộn trang mượt mà xuống phần kết quả
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+  });
+</script>

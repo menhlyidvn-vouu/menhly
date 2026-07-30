@@ -1,0 +1,84 @@
+---
+// src/components/ToolCards.astro
+
+const tools = [
+  {
+    title: 'Lá Số Bát Tự',
+    description: 'Phân tích Tứ Trụ, tìm Dụng Thần, Hỷ Thần và dự đoán Đại Vận.',
+    icon: '☯️',
+    href: '/cong-cu/bat-tu'
+  },
+  {
+    title: 'Xem Hợp Tuổi',
+    description: 'Đánh giá mức độ hòa hợp trong tình duyên, hôn nhân và hợp tác kinh doanh.',
+    icon: '💞',
+    href: '/cong-cu/hop-tuoi'
+  },
+  {
+    title: 'Xem Ngày Tốt',
+    description: 'Chọn ngày hoàng đạo cho các sự kiện quan trọng: cưới hỏi, khai trương, xuất hành.',
+    icon: '📅',
+    href: '/cong-cu/ngay-tot'
+  },
+  {
+    title: 'Xem Hướng Nhà',
+    description: 'Xác định hướng Cát/Hung theo Bát Trạch (Sinh Khí, Diên Niên, Thiên Y, Phục Vị).',
+    icon: '🧭',
+    href: '/cong-cu/huong-nha'
+  },
+  {
+    title: 'Màu Hợp Mệnh',
+    description: 'Tra cứu màu sắc tương sinh, tương trợ và các màu kỵ cần tránh.',
+    icon: '🎨',
+    href: '/cong-cu/mau-sac'
+  },
+  {
+    title: 'Cung Mệnh',
+    description: 'Tra cứu Cung Phi Bát Trạch và Ngũ Hành nạp âm theo năm sinh.',
+    icon: '✨',
+    href: '/cong-cu/cung-menh'
+  }
+];
+---
+
+<section class="py-16 bg-white dark:bg-gray-800 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+        Các Công Cụ Phong Thủy
+      </h2>
+      <p class="mt-4 text-xl text-gray-500 dark:text-gray-400">
+        Khám phá bản mệnh và lựa chọn những điều tốt đẹp nhất cho bạn.
+      </p>
+    </div>
+
+    {/* Lưới Grid chứa các Card */}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {tools.map((tool) => (
+        <a 
+          href={tool.href}
+          class="group block p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg hover:border-primary-500 dark:hover:border-primary-500 transition-all duration-300 transform hover:-translate-y-1"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-4xl">{tool.icon}</span>
+            {/* Mũi tên chỉ hướng, xuất hiện rõ hơn khi hover */}
+            <svg 
+              class="w-6 h-6 text-gray-400 group-hover:text-primary-500 transition-colors" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+            {tool.title}
+          </h3>
+          <p class="text-gray-600 dark:text-gray-400 line-clamp-2">
+            {tool.description}
+          </p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
