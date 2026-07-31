@@ -1,0 +1,49 @@
+---
+// src/pages/cong-cu/index.astro
+import Layout from '../../layouts/Layout.astro';
+
+const tools = [
+  { title: 'Xem Bát Tự', desc: 'Phân tích Tứ Trụ, tìm Dụng Thần, Hỷ Thần và dự đoán Đại Vận.', icon: '☯️', link: '/cong-cu/bat-tu' },
+  { title: 'Xem Tứ Trụ', desc: 'Luận giải chi tiết Can Chi của 4 trụ: Năm, Tháng, Ngày, Giờ sinh.', icon: '🏛️', link: '/cong-cu/tu-tru' },
+  { title: 'Xem Ngũ Hành', desc: 'Phân tích tỷ lệ Kim, Mộc, Thủy, Hỏa, Thổ trong bản mệnh.', icon: '📊', link: '/cong-cu/xem-ngu-hanh' },
+  { title: 'Xem Cung Mệnh', desc: 'Tra cứu Cung Phi Bát Trạch và Ngũ Hành nạp âm theo năm sinh.', icon: '✨', link: '/cong-cu/cung-menh' },
+  { title: 'Xem Hợp Tuổi', desc: 'Đánh giá độ hòa hợp trong tình duyên, hôn nhân và làm ăn.', icon: '💞', link: '/cong-cu/hop-tuoi' },
+  { title: 'Xem Hướng Nhà', desc: 'Xác định hướng Cát/Hung theo Bát Trạch (Sinh Khí, Diên Niên...).', icon: '🧭', link: '/cong-cu/huong-nha' },
+  { title: 'Màu Hợp Mệnh', desc: 'Tra cứu màu tương sinh, tương trợ và các màu kỵ cần tránh.', icon: '🎨', link: '/cong-cu/mau-sac' },
+  { title: 'Con Số May Mắn', desc: 'Tìm con số phong thủy mang lại cát khí cho tài lộc, sự nghiệp.', icon: '🍀', link: '/cong-cu/con-so-may-man' },
+  { title: 'Xem Ngày Tốt', desc: 'Chọn ngày hoàng đạo cho cưới hỏi, khai trương, xuất hành.', icon: '📅', link: '/cong-cu/ngay-tot' },
+  { title: 'Thần Số Học', desc: 'Khám phá con số chủ đạo và bản đồ vận mệnh Pitago.', icon: '🔢', link: '/cong-cu/than-so-hoc' },
+  { title: 'Đặt Tên Con', desc: 'Lựa chọn tên đẹp, hợp phong thủy và tương sinh bản mệnh.', icon: '👶', link: '/cong-cu/dat-ten-con' },
+  { title: 'Tra Cứu Lá Số', desc: 'Tra cứu nhanh kết quả lá số đã lập và lưu trữ dữ liệu cá nhân.', icon: '🔍', link: '/cong-cu/tra-cuu-la-so' },
+];
+---
+
+<Layout title="Danh Sách Công Cụ Phong Thủy & Mệnh Lý">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+        Hệ Thống <span class="text-primary-600 dark:text-primary-400">12 Công Cụ Tra Cứu</span>
+      </h1>
+      <p class="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+        Tổng hợp trọn bộ công cụ tra cứu bản mệnh, luận giải lá số và ứng dụng phong thủy.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {tools.map((tool) => (
+        <a href={tool.link} class="group bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-4xl bg-primary-50 dark:bg-gray-900 p-3 rounded-xl border border-primary-100 dark:border-gray-700 group-hover:scale-110 transition-transform">{tool.icon}</span>
+            <span class="text-gray-400 group-hover:text-primary-500 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{tool.title}</h3>
+          <p class="text-gray-600 dark:text-gray-400 flex-grow">{tool.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

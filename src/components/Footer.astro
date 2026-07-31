@@ -1,29 +1,92 @@
 ---
 // src/components/Footer.astro
-const currentYear = new Date().getFullYear();
+const TOOLS = [
+  { name: 'Hợp tuổi', href: '/cong-cu/hop-tuoi' },
+  { name: 'Bát tự', href: '/cong-cu/bat-tu' },
+  { name: 'Cung Phi', href: '/cong-cu/cung-menh' },
+  { name: 'Ngũ Hành', href: '/cong-cu/con-so-may-man' },
+  { name: 'Thần Số Học', href: '/cong-cu/than-so-hoc' },
+  { name: 'Ngày tốt', href: '/cong-cu/ngay-tot' },
+  { name: 'Hướng nhà', href: '/cong-cu/huong-nha' },
+  { name: 'Màu sắc', href: '/cong-cu/mau-sac' },
+  { name: 'Số điện thoại', href: '/cong-cu/so-dien-thoai' },
+  { name: 'Biển số', href: '/cong-cu/bien-so' },
+  { name: 'Tên con', href: '/cong-cu/dat-ten-con' },
+  { name: 'Tên doanh nghiệp', href: '/cong-cu/ten-doanh-nghiep' },
+  { name: 'Ngày khai trương', href: '/cong-cu/ngay-tot?muc_dich=Khai+trương' },
+  { name: 'Ngày cưới', href: '/cong-cu/ngay-tot?muc_dich=Cưới+hỏi' },
+  { name: 'Ngày động thổ', href: '/cong-cu/ngay-tot?muc_dich=Động+thổ' },
+];
+
+const KNOWLEDGE = [
+  { name: 'Âm Dương', slug: 'am-duong' },
+  { name: 'Ngũ Hành', slug: 'ngu-hanh' },
+  { name: 'Thiên Can', slug: 'thien-can' },
+  { name: 'Địa Chi', slug: 'dia-chi' },
+  { name: 'Lục Thập Hoa Giáp', slug: 'luc-thap-hoa-giap' },
+  { name: 'Bát Quái', slug: 'bat-quai' },
+  { name: 'Kinh Dịch', slug: 'kinh-dich' },
+  { name: 'Bát Trạch', slug: 'bat-trach' },
+  { name: 'Huyền Không', slug: 'huyen-khong' },
+  { name: 'Phi Tinh', slug: 'phi-tinh' },
+  { name: 'Tam Hợp', slug: 'tam-hop' },
+  { name: 'Lục Hợp', slug: 'luc-hop' },
+  { name: 'Lục Xung', slug: 'luc-xung' },
+  { name: 'Tam Tai', slug: 'tam-tai' },
+  { name: 'Kim Lâu', slug: 'kim-lau' },
+  { name: 'Hoang Ốc', slug: 'hoang-oc' },
+  { name: 'Thái Tuế', slug: 'thai-tue' },
+];
 ---
 
-<footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300 mt-20">
-  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-    <div class="md:flex md:items-center md:justify-between">
-      
-      {/* Thông tin bản quyền */}
-      <div class="flex justify-center md:justify-start">
-        <p class="text-base text-gray-500 dark:text-gray-400">
-          &copy; {currentYear} Mệnh Lý VN. 
-        </p>
+<footer class="bg-[#0b101d] text-gray-400 border-t border-gray-800/80 py-12">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-8 text-sm">
+    
+    <div class="md:col-span-4 space-y-4">
+      <div class="flex items-center gap-1 text-xl font-black text-white">
+        <span>Mệnh Lý</span>
+        <span class="text-amber-500">.vn</span>
       </div>
-
-      {/* Menu dưới footer */}
-      <div class="mt-4 flex justify-center md:mt-0 md:justify-end space-x-6">
-        <a href="/gioi-thieu" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-          Giới thiệu
-        </a>
-        <a href="/lien-he" class="text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-          Liên hệ
-        </a>
-      </div>
-
+      <p class="text-xs text-gray-400 leading-relaxed pr-4">
+        Hệ thống tra cứu Bát Tự, Tứ Trụ, Phong Thủy ứng dụng và Luận Giải Mệnh Lý tích hợp thuật toán AI hiện đại.
+      </p>
     </div>
+
+    <div class="md:col-span-4 space-y-4">
+      <h3 class="text-white font-bold text-sm tracking-wider uppercase">
+        CÔNG CỤ TRA CỨU ({TOOLS.length})
+      </h3>
+      <ul class="grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
+        {TOOLS.map((tool) => (
+          <li>
+            <a href={tool.href} class="hover:text-amber-400 transition-colors flex items-center gap-1">
+              <span class="text-gray-600">•</span>
+              <span>{tool.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="md:col-span-4 space-y-4">
+      <h3 class="text-white font-bold text-sm tracking-wider uppercase">
+        HỆ THỐNG KIẾN THỨC ({KNOWLEDGE.length})
+      </h3>
+      <ul class="grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
+        {KNOWLEDGE.map((item) => (
+          <li>
+            <a href={`/kien-thuc/${item.slug}`} class="hover:text-amber-400 transition-colors flex items-center gap-1">
+              <span class="text-gray-600">•</span>
+              <span>{item.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 mt-12 pt-6 border-t border-gray-800/60 text-center text-xs text-gray-500">
+    © 2026 Mệnh Lý .vn - Tất cả quyền được bảo lưu.
   </div>
 </footer>

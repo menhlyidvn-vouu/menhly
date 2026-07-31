@@ -1,0 +1,122 @@
+---
+// src/pages/kien-thuc/index.astro
+import Layout from '../../layouts/Layout.astro';
+
+const categories = [
+  {
+    title: 'Bát Tự Nhập Môn',
+    icon: '📜',
+    desc: 'Hướng dẫn từng bước đọc hiểu Thiên Can, Địa Chi, Nhật Nguyên và cách lập lá số Tứ Trụ.',
+    articlesCount: 12,
+    link: '/kien-thuc/bat-tu'
+  },
+  {
+    title: 'Ngũ Hành & Mệnh Lý',
+    icon: '☯️',
+    desc: 'Quy luật Tương Sinh, Tương Khắc, Nguyên lý Dụng Thần - Hỷ Thần trong đời sống.',
+    articlesCount: 15,
+    link: '/kien-thuc/ngu-hanh'
+  },
+  {
+    title: 'Bát Trạch Phong Thủy',
+    icon: '🧭',
+    desc: 'Xác định Cung Phi Bát Trạch, chọn hướng nhà, hướng bàn làm việc Sinh Khí - Diên Niên.',
+    articlesCount: 10,
+    link: '/kien-thuc/bat-trach'
+  },
+  {
+    title: 'Kinh Dịch Ứng Dụng',
+    icon: '☯️',
+    desc: 'Giải nghĩa 64 quẻ Dịch, phương pháp gieo quẻ hỏi việc và dự đoán vận thế.',
+    articlesCount: 8,
+    link: '/kien-thuc/kinh-dich'
+  }
+];
+
+const featuredArticles = [
+  {
+    title: 'Bát Tự là gì? Cấu trúc Tứ Trụ và cách luận giải cơ bản cho người mới',
+    category: 'Bát Tự Nhập Môn',
+    desc: 'Tìm hiểu tổng quan về Bát Tự (4 trụ Năm, Tháng, Ngày, Giờ) và vai trò của Nhật Nguyên trong tính cách con người.',
+    date: '2026-07-20',
+    link: '#'
+  },
+  {
+    title: 'Cách xác định Dụng Thần và Hỷ Thần để cải thiện vận mệnh',
+    category: 'Ngũ Hành & Mệnh Lý',
+    desc: 'Dụng thần là gì? Tại sao việc tìm đúng Dụng Thần lại quan trọng hơn cả việc xem bản mệnh thuộc hành gì?',
+    date: '2026-07-22',
+    link: '#'
+  },
+  {
+    title: 'Bát Trạch Phong Thủy: 4 Hướng Cát và 4 Hướng Hung cần lưu ý',
+    category: 'Bát Trạch Phong Thủy',
+    desc: 'Phân biệt Sinh Khí, Thiên Y, Diên Niên, Phục Vị với Tuyệt Mệnh, Ngũ Quỷ, Lục Sát, Họa Hại.',
+    date: '2026-07-25',
+    link: '#'
+  }
+];
+---
+
+<Layout title="Thư Viện Kiến Thức Phong Thủy & Mệnh Lý | Mệnh Lý .vn">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    
+    <!-- Hero Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-black text-gray-900 dark:text-white sm:text-4xl">
+        Thư Viện <span class="text-amber-600 dark:text-amber-500">Kiến Thức Huyền Học</span>
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Tổng hợp các bài nghiên cứu bài bản, khoa học về Bát Tự, Ngũ Hành, Kinh Dịch và Phong Thủy ứng dụng.
+      </p>
+    </div>
+
+    <!-- Danh mục kiến thức chính -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      {categories.map((cat) => (
+        <a href={cat.link} class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg hover:border-amber-500 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="text-3xl mb-4 p-3 bg-amber-50 dark:bg-gray-900 rounded-xl inline-block border border-amber-200/50 dark:border-gray-700">
+              {cat.icon}
+            </div>
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-amber-600 transition-colors mb-2">
+              {cat.title}
+            </h2>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              {cat.desc}
+            </p>
+          </div>
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-400">
+            {cat.articlesCount} bài viết chuyên sâu →
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Nổi bật / Bài mới nhất -->
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+        <span>📖</span> Bài Viết Nổi Bật Nền Tảng
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredArticles.map((art) => (
+          <article class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
+            <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 rounded-md">
+              {art.category}
+            </span>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-3 mb-2 hover:text-amber-600 cursor-pointer transition-colors">
+              <a href={art.link}>{art.title}</a>
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 mb-4">
+              {art.desc}
+            </p>
+            <div class="text-xs text-gray-400 border-t border-gray-100 dark:border-gray-700 pt-3">
+              Cập nhật: {art.date}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</Layout>

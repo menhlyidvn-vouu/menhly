@@ -1,0 +1,103 @@
+---
+// src/pages/cong-cu/xem-ngu-hanh.astro
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Phân Tích Ngũ Hành Tứ Trụ - Mệnh Lý">
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+        Phân Tích <span class="text-primary-600 dark:text-primary-400">Ngũ Hành Tứ Trụ</span>
+      </h1>
+      <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
+        Kiểm tra mức độ cân bằng của Kim, Mộc, Thủy, Hỏa, Thổ trong lá số để tìm Dụng Thần bổ trợ.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 max-w-2xl mx-auto mb-10">
+      <form id="nguHanhForm" class="grid md:grid-cols-2 gap-6 items-end">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Ngày sinh (Dương lịch)</label>
+          <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 outline-none text-gray-900 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Giờ sinh</label>
+          <input type="time" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 outline-none text-gray-900 dark:text-white">
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="w-full py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl transition-all shadow-md text-lg">
+            Khởi Tạo Biểu Đồ
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Kết quả Biểu đồ -->
+    <div id="resultArea" class="hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700">
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 text-center">Tỷ Lệ Cân Bằng Ngũ Hành</h3>
+      
+      <div class="space-y-6" id="chartArea">
+        <!-- Render thanh tiến trình bằng JS -->
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+        <p class="text-sm text-gray-500 dark:text-gray-400 italic text-center">
+          Dụng thần gợi ý: Cần bổ sung hành bị khuyết (hoặc yếu nhất) thông qua màu sắc, phương hướng và nghề nghiệp.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('nguHanhForm');
+    const resultArea = document.getElementById('resultArea');
+    const chartArea = document.getElementById('chartArea');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Mô phỏng thuật toán tính tỷ lệ (Tổng = 100%)
+        const elements = [
+          { name: 'Kim', color: 'bg-yellow-400', percent: Math.floor(Math.random() * 30) + 10 },
+          { name: 'Mộc', color: 'bg-green-500', percent: Math.floor(Math.random() * 30) + 10 },
+          { name: 'Thủy', color: 'bg-blue-500', percent: Math.floor(Math.random() * 30) + 5 },
+          { name: 'Hỏa', color: 'bg-red-500', percent: Math.floor(Math.random() * 30) + 5 }
+        ];
+        
+        // Tính hành Thổ còn lại
+        const currentSum = elements.reduce((acc, curr) => acc + curr.percent, 0);
+        elements.push({ name: 'Thổ', color: 'bg-amber-700', percent: 100 - currentSum });
+
+        // Sắp xếp giảm dần
+        elements.sort((a, b) => b.percent - a.percent);
+
+        let html = elements.map(el => `
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-base font-bold text-gray-700 dark:text-gray-300">Hành ${el.name}</span>
+              <span class="text-sm font-medium text-gray-500 dark:text-gray-400">${el.percent}%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4 overflow-hidden">
+              <div class="${el.color} h-4 rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="${el.percent}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        chartArea!.innerHTML = html;
+        resultArea!.classList.remove('hidden');
+
+        // Hiệu ứng animation chạy thanh tiến trình
+        setTimeout(() => {
+          const bars = chartArea!.querySelectorAll('[data-width]');
+          bars.forEach(bar => {
+            (bar as HTMLElement).style.width = (bar as HTMLElement).getAttribute('data-width') || '0%';
+          });
+        }, 100);
+      });
+    }
+  });
+</script>

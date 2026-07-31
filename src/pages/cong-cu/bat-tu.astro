@@ -1,0 +1,254 @@
+---
+// src/pages/cong-cu/bat-tu.astro
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { getTruNam, getTruThang, getTruNgay, getTruGio, getNapAm, getCungPhi, getLoiKhuyen, DIA_CHI } from '../../lib/menhly';
+
+const url = new URL(Astro.request.url);
+const hasParams = url.searchParams.has('nam_sinh');
+
+const ngay = parseInt(url.searchParams.get('ngay') || '15');
+const thang = parseInt(url.searchParams.get('thang') || '8');
+const namSinh = parseInt(url.searchParams.get('nam_sinh') || '1995');
+const gio = url.searchParams.get('gio') || 'Ngọ';
+const gioiTinh = url.searchParams.get('gioi_tinh') || 'nam';
+
+const isMale = gioiTinh === 'nam';
+
+// Tính toán Bát Tự nếu đã gửi Form
+let truNam, truThang, truNgay, truGio, napAm, cungPhi, loiKhuyen, aiPayload;
+
+if (hasParams) {
+  truNam = getTruNam(namSinh);
+  truThang = getTruThang(thang, truNam.canIdx);
+  truNgay = getTruNgay(ngay, thang, namSinh);
+  truGio = getTruGio(gio, truNgay.canIdx);
+
+  napAm = getNapAm(truNam.can, truNam.chi);
+  cungPhi = getCungPhi(namSinh, isMale);
+  loiKhuyen = getLoiKhuyen(napAm);
+
+  aiPayload = JSON.stringify({
+    type: 'bat-tu',
+    ngay, thang, namSinh, gio, gioiTinh,
+    truGio: truGio.name,
+    truNgay: truNgay.name,
+    truThang: truThang.name,
+    truNam: truNam.name,
+    napAm,
+    cungPhi: `${cungPhi.name} (${cungPhi.group})`
+  });
+}
+---
+
+<Layout title="Lập Lá Số Bát Tự Tứ Trụ - Phân Tích Mệnh Lý Phong Thủy">
+  <section class="py-12 max-w-5xl mx-auto px-4">
+    
+    <!-- TIÊU ĐỀ TRANG -->
+    <div class="text-center mb-10">
+      <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-600 font-bold text-xs uppercase tracking-wider">
+        🔮 LẬP LÁ SỐ PHONG THỦY
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mt-3">
+        Tra Cứu <span class="text-amber-600">Bát Tự Tứ Trụ</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">
+        Nhập chính xác Ngày, Tháng, Năm và Giờ sinh để luận giải lá số Bát Tự & Cải vận
+      </p>
+    </div>
+
+    <!-- FORM NHẬP THÔNG TIN BÁT TỰ -->
+    <form action="/cong-cu/bat-tu" method="GET" class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl mb-12 max-w-2xl mx-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
+        
+        <!-- Ngày sinh -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Ngày sinh</label>
+          <select name="ngay" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500">
+            {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
+              <option value={d} selected={d === ngay}>{d}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Tháng sinh -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Tháng sinh</label>
+          <select name="thang" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500">
+            {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+              <option value={m} selected={m === thang}>Tháng {m}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Năm sinh -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Năm sinh</label>
+          <input 
+            type="number" 
+            name="nam_sinh" 
+            value={namSinh} 
+            min="1900" 
+            max="2030" 
+            required 
+            class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+
+        <!-- Giờ sinh -->
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Giờ sinh</label>
+          <select name="gio" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500">
+            {DIA_CHI.map(c => (
+              <option value={c} selected={c === gio}>Giờ {c}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <!-- Giới tính -->
+      <div class="flex items-center justify-between mb-6 pt-2 border-t border-gray-100 dark:border-gray-700">
+        <span class="text-sm font-bold text-gray-700 dark:text-gray-300">Giới tính:</span>
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="gioi_tinh" value="nam" checked={isMale} class="text-amber-600 focus:ring-amber-500 w-4 h-4" />
+            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Nam Mệnh</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="gioi_tinh" value="nu" checked={!isMale} class="text-amber-600 focus:ring-amber-500 w-4 h-4" />
+            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Nữ Mệnh</span>
+          </label>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all text-base cursor-pointer"
+      >
+        🚀 Lập Lá Số & Luận Giải Bát Tự
+      </button>
+    </form>
+
+    <!-- HIỂN THỊ KẾT QUẢ PHÂN TÍCH -->
+    {hasParams && (
+      <div class="space-y-8">
+        
+        <!-- HEADER KẾT QUẢ -->
+        <div class="text-center">
+          <h2 class="text-2xl font-black text-gray-900 dark:text-white">
+            Lá Số Mệnh Lý: <span class="text-amber-600">{isMale ? 'Nam Mệnh' : 'Nữ Mệnh'}</span>
+          </h2>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">
+            Sinh ngày <strong>{ngay}/{thang}/{namSinh}</strong> • Giờ <strong>{gio}</strong>
+          </p>
+        </div>
+
+        <!-- BẢNG TỨ TRỤ -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md">
+          <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 text-center border-b border-gray-200 dark:border-gray-700 pb-3">
+            BẢNG TỨ TRỤ LÁ SỐ (FOUR PILLARS)
+          </h3>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div class="p-4 bg-amber-50 dark:bg-gray-900 rounded-xl border border-amber-200/50 dark:border-gray-700">
+              <div class="text-xs text-gray-500 font-bold uppercase mb-1">Trụ Giờ</div>
+              <div class="text-xl font-black text-amber-600 dark:text-amber-400">{truGio.name}</div>
+            </div>
+
+            <div class="p-4 bg-amber-50 dark:bg-gray-900 rounded-xl border border-amber-200/50 dark:border-gray-700">
+              <div class="text-xs text-gray-500 font-bold uppercase mb-1">Trụ Ngày</div>
+              <div class="text-xl font-black text-amber-600 dark:text-amber-400">{truNgay.name}</div>
+            </div>
+
+            <div class="p-4 bg-amber-50 dark:bg-gray-900 rounded-xl border border-amber-200/50 dark:border-gray-700">
+              <div class="text-xs text-gray-500 font-bold uppercase mb-1">Trụ Tháng</div>
+              <div class="text-xl font-black text-amber-600 dark:text-amber-400">{truThang.name}</div>
+            </div>
+
+            <div class="p-4 bg-amber-50 dark:bg-gray-900 rounded-xl border border-amber-200/50 dark:border-gray-700">
+              <div class="text-xs text-gray-500 font-bold uppercase mb-1">Trụ Năm</div>
+              <div class="text-xl font-black text-amber-600 dark:text-amber-400">{truNam.name}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TỔNG QUAN NẠP ÂM & CUNG PHI -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+            <div class="text-sm text-gray-500 mb-1">Ngũ Hành Nạp Âm</div>
+            <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">Mệnh {napAm}</div>
+            <p class="text-xs text-gray-500 mt-2">Dùng để chọn màu sắc trang phục, vật phẩm phong thủy tương sinh.</p>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+            <div class="text-sm text-gray-500 mb-1">Cung Phi Bát Trạch</div>
+            <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">Cung {cungPhi.name} ({cungPhi.group})</div>
+            <p class="text-xs text-gray-500 mt-2">Hướng nhà tốt nhất: <strong>Hướng {cungPhi.direction}</strong>.</p>
+          </div>
+        </div>
+
+        <!-- LỜI KHUYÊN CẢI VẬN -->
+        <div class="bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h3 class="text-lg font-bold text-amber-800 dark:text-amber-400 mb-4 flex items-center gap-2 border-b border-amber-500/20 pb-3">
+            💡 Lời Khuyên Cải Vận Phong Thủy Tương Sinh
+          </h3>
+
+          <div class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+            <div><strong class="text-amber-700 dark:text-amber-400">🎨 Màu sắc tương sinh:</strong> {loiKhuyen.mauHop}</div>
+            <div><strong class="text-red-600 dark:text-red-400">⚠️ Màu sắc kỵ:</strong> {loiKhuyen.mauKy}</div>
+            <div><strong class="text-amber-700 dark:text-amber-400">🔮 Vật phẩm trợ vận:</strong> {loiKhuyen.vatPham}</div>
+            <div><strong class="text-amber-700 dark:text-amber-400">💼 Ngành nghề phù hợp:</strong> {loiKhuyen.nganhNghe}</div>
+          </div>
+        </div>
+
+        <!-- KHỐI THẦY LUẬN GIẢI CHI TIẾT -->
+        <div class="bg-white dark:bg-gray-800 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex items-center gap-3 border-b border-gray-200 dark:border-gray-700 pb-4 mb-6">
+            <span class="text-2xl">🧙‍♂️</span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Thầy Luận Giải Chi Tiết</h3>
+              <p class="text-xs text-gray-500">Phân tích chuyên sâu</p>
+            </div>
+          </div>
+
+          <div id="ai-loading" class="flex flex-col items-center justify-center py-8 text-center space-y-3">
+            <div class="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-bold text-amber-600 animate-pulse">Đang tổng hợp và luận giải lá số Bát Tự...</p>
+          </div>
+
+          <div id="ai-result" class="hidden text-gray-700 dark:text-gray-300 leading-relaxed text-sm"></div>
+        </div>
+
+      </div>
+    )}
+  </section>
+
+  {aiPayload && (
+    <script is:inline define:vars={{ aiPayload }}>
+      async function fetchAILuanGiai() {
+        const loadingEl = document.getElementById('ai-loading');
+        const resultEl = document.getElementById('ai-result');
+
+        try {
+          const response = await fetch('/api/luan-giai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: aiPayload
+          });
+
+          const data = await response.json();
+          if (data.result) {
+            loadingEl.classList.add('hidden');
+            resultEl.innerHTML = data.result;
+            resultEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          loadingEl.innerHTML = `<p class="text-red-500 text-xs font-bold">⚠️ Lỗi tải bài luận giải Bát Tự.</p>`;
+        }
+      }
+
+      fetchAILuanGiai();
+    </script>
+  )}
+</Layout>

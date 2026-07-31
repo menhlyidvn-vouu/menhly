@@ -1,53 +1,55 @@
 ---
 // src/layouts/Layout.astro
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro'; // Chúng ta sẽ tạo Footer sau
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 interface Props {
-	title: string;
+  title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description = "Hệ thống luận giải Bát Tự, Ngũ Hành, Kinh Dịch và Phong Thủy ứng dụng." } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="vi">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content="Khám phá Mệnh lý & Phong thủy" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		
-		{/* Script chạy ngay lập tức để kiểm tra trạng thái Dark/Light Mode trước khi trang kịp hiển thị, tránh hiện tượng chớp nháy (FOUC) */}
-		<script is:inline>
-			const theme = (() => {
-				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-					return localStorage.getItem('theme');
-				}
-				if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-					return 'dark';
-				}
-				return 'light';
-			})();
-		
-			if (theme === 'light') {
-				document.documentElement.classList.remove('dark');
-			} else {
-				document.documentElement.classList.add('dark');
-			}
-			window.localStorage.setItem('theme', theme);
-		</script>
-	</head>
-	<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
-		<Header />
-		
-		<main class="min-h-screen">
-			<slot /> {/* Đây là nơi nội dung của từng trang cụ thể sẽ được "bơm" vào */}
-		</main>
-		
-		<Footer />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    
+    {/* Script chống chớp màn hình (FOUC) cho Dark Mode */}
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      })();
+    
+      if (theme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      window.localStorage.setItem('theme', theme);
+    </script>
+  </head>
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col justify-between">
+    <div>
+      <Header />
+      <main>
+        <slot />
+      </main>
+    </div>
+    
+    <Footer />
+  </body>
 </html>

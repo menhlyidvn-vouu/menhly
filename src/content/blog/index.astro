@@ -1,0 +1,60 @@
+---
+// src/pages/blog/index.astro
+import Layout from '../../layouts/Layout.astro';
+
+// Quét toàn bộ bài viết trong thư mục content/blog
+const postFiles = import.meta.glob('../../content/blog/*.md', { eager: true });
+
+const posts = Object.entries(postFiles).map(([path, post]: [string, any]) => {
+  const id = path.split('/').pop()?.replace('.md', '') || '';
+  return {
+    id,
+    title: post.frontmatter.title,
+    description: post.frontmatter.description,
+    category: post.frontmatter.category,
+    pubDate: new Date(post.frontmatter.pubDate),
+  };
+});
+
+const sortedPosts = posts.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+---
+
+<Layout title="Blog & Góc Nhìn Phong Thủy - Mệnh Lý .vn">
+  <div class="max-w-6xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+        Góc Nhìn <span class="text-primary-600 dark:text-primary-400">Blog Phong Thủy</span>
+      </h1>
+      <p class="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+        Chia sẻ kinh nghiệm, góc nhìn ứng dụng Mệnh lý & Phong thủy vào cuộc sống hiện đại.
+      </p>
+    </div>
+
+    {sortedPosts.length === 0 ? (
+      <div class="text-center py-16 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm max-w-xl mx-auto">
+        <p class="text-gray-500 dark:text-gray-400 text-lg">Chưa có bài viết blog nào...</p>
+      </div>
+    ) : (
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sortedPosts.map((post) => (
+          <a href={`/blog/${post.id}`} class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-bold uppercase tracking-wider rounded-md">
+                {post.category}
+              </span>
+              <span class="text-sm text-gray-500 dark:text-gray-400">
+                {post.pubDate.toLocaleDateString('vi-VN')}
+              </span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+              {post.title}
+            </h2>
+            <p class="text-gray-600 dark:text-gray-400 line-clamp-3">
+              {post.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>

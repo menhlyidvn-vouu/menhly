@@ -1,0 +1,155 @@
+---
+// src/pages/cong-cu/bien-so.astro
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { calculatePhongThuySo } from '../../lib/menhly';
+
+const url = new URL(Astro.request.url);
+const bienSoInput = url.searchParams.get('bien_so') || '';
+
+const result = bienSoInput ? calculatePhongThuySo(bienSoInput) : null;
+
+const aiPayload = result ? JSON.stringify({
+  type: 'bien-so',
+  bienSo: result.rawInput.toUpperCase(),
+  soNut: result.soNut,
+  queIndex: result.queIndex,
+  queType: result.type,
+  queDesc: result.desc
+}) : null;
+---
+
+<Layout title="Bói Biển Số Xe Phong Thủy - Xem Biển Số Xe Cát Hung">
+  <section class="py-12 max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-600 font-bold text-xs uppercase tracking-wider">
+        🚗 PHONG THỦY XE CƠ GIỚI
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mt-3">
+        Xem Phong Thủy <span class="text-amber-600">Biển Số Xe</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">
+        Phân tích ý nghĩa Cát - Hung cho Biển số xe Ô tô, Xe máy
+      </p>
+    </div>
+
+    <!-- FORM NHẬP BIỂN SỐ XE -->
+    <form action="/cong-cu/bien-so" method="GET" class="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl mb-10 max-w-lg mx-auto">
+      <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
+        Nhập biển số xe (Ví dụ: 51F-888.88):
+      </label>
+      <div class="flex gap-3">
+        <input 
+          type="text" 
+          name="bien_so" 
+          placeholder="Ví dụ: 51F-888.88..." 
+          value={bienSoInput}
+          required
+          class="flex-grow p-3.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-mono text-base uppercase focus:ring-2 focus:ring-amber-500"
+        />
+        <button 
+          type="submit" 
+          class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all cursor-pointer"
+        >
+          Luận giải
+        </button>
+      </div>
+    </form>
+
+    <!-- KẾT QUẢ PHÂN TÍCH -->
+    {result && (
+      <div class="space-y-6">
+        <!-- Khối Biển Số Xe -->
+        <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 border border-gray-200 dark:border-gray-700 shadow-lg text-center">
+          <div class="inline-block border-4 border-gray-900 bg-amber-100 dark:bg-gray-900 text-gray-900 dark:text-amber-400 px-8 py-4 rounded-2xl font-mono font-black text-3xl tracking-widest shadow-inner mb-6">
+            {result.rawInput.toUpperCase()}
+          </div>
+
+          <div>
+            <span class="inline-block px-6 py-2 rounded-full font-black text-lg mb-4 text-white"
+              class:list={[
+                result.type === 'Đại Cát' && 'bg-emerald-500',
+                result.type === 'Cát' && 'bg-teal-500',
+                result.type === 'Bình' && 'bg-blue-500',
+                result.type === 'Hung' && 'bg-orange-500',
+                result.type === 'Đại Hung' && 'bg-red-600',
+              ]}
+            >
+              Quẻ Số {result.queIndex}: {result.type}
+            </span>
+          </div>
+
+          <p class="text-lg font-bold text-gray-800 dark:text-gray-200 max-w-xl mx-auto leading-relaxed mt-2">
+            "{result.desc}"
+          </p>
+        </div>
+
+        <!-- Chi tiết Thông Số Biển Số -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-gray-500 uppercase">Tổng Nút Biển Số</div>
+              <div class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">{result.soNut} Nút</div>
+            </div>
+            <div class="text-4xl">🚘</div>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-gray-500 uppercase">4 Số Đuôi Biển Xe</div>
+              <div class="text-2xl font-black text-gray-900 dark:text-white mt-1">{result.last4Digits}</div>
+            </div>
+            <div class="text-4xl">🏁</div>
+          </div>
+        </div>
+
+        <!-- KHỐI THẦY LUẬN GIẢI CHI TIẾT -->
+        <div class="bg-white dark:bg-gray-800 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex items-center gap-3 border-b border-gray-200 dark:border-gray-700 pb-4 mb-6">
+            <span class="text-2xl">🧙‍♂️</span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Thầy Luận Giải Chi Tiết</h3>
+              <p class="text-xs text-gray-500">Phân tích chuyên sâu</p>
+            </div>
+          </div>
+
+          <div id="ai-loading" class="flex flex-col items-center justify-center py-8 text-center space-y-3">
+            <div class="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-bold text-amber-600 animate-pulse">Đang luận giải phong thủy biển số xe...</p>
+          </div>
+
+          <div id="ai-result" class="hidden text-gray-700 dark:text-gray-300 leading-relaxed text-sm"></div>
+        </div>
+      </div>
+    )}
+  </section>
+
+  {aiPayload && (
+    <script is:inline define:vars={{ aiPayload }}>
+      async function fetchAILuanGiai() {
+        const loadingEl = document.getElementById('ai-loading');
+        const resultEl = document.getElementById('ai-result');
+
+        try {
+          const response = await fetch('/api/luan-giai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: aiPayload
+          });
+
+          const data = await response.json();
+          if (data.result) {
+            loadingEl.classList.add('hidden');
+            resultEl.innerHTML = data.result;
+            resultEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          loadingEl.innerHTML = `<p class="text-red-500 text-xs">⚠️ Lỗi tải bài luận giải.</p>`;
+        }
+      }
+
+      fetchAILuanGiai();
+    </script>
+  )}
+</Layout>

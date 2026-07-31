@@ -1,0 +1,89 @@
+---
+// src/pages/cong-cu/tu-tru.astro
+import Layout from '../../layouts/Layout.astro';
+
+const hoursList = [
+  'Tý (23h - 01h)', 'Sửu (01h - 03h)', 'Dần (03h - 05h)', 'Mão (05h - 07h)',
+  'Thìn (07h - 09h)', 'Tỵ (09h - 11h)', 'Ngọ (11h - 13h)', 'Mùi (13h - 15h)',
+  'Thân (15h - 17h)', 'Dậu (17h - 19h)', 'Tuất (19h - 21h)', 'Hợi (21h - 23h)'
+];
+---
+
+<Layout title="Xem Tứ Trụ - Bát Tự Chuyên Sâu | Mệnh Lý .vn">
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-4xl block mb-2">🏛️</span>
+      <h1 class="text-3xl font-black text-gray-900 dark:text-white sm:text-4xl">
+        Luận Giải <span class="text-amber-600 dark:text-amber-500">Tứ Trụ (Bát Tự)</span>
+      </h1>
+      <p class="mt-3 text-base text-gray-600 dark:text-gray-400">
+        Phân tích 4 trụ: Năm - Tháng - Ngày - Giờ sinh để thấu hiểu bản mệnh, Thiên Can, Địa Chi và Nạp Âm.
+      </p>
+    </div>
+
+    <!-- Form nhập liệu -->
+    <div class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md mb-10">
+      <form class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Họ và Tên</label>
+            <input type="text" placeholder="Nguyễn Văn A" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Giới tính</label>
+            <div class="flex gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer text-gray-700 dark:text-gray-300">
+                <input type="radio" name="gender" value="male" checked class="text-amber-600 focus:ring-amber-500" /> Nam
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-gray-700 dark:text-gray-300">
+                <input type="radio" name="gender" value="female" class="text-amber-600 focus:ring-amber-500" /> Nữ
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Ngày / Tháng / Năm sinh (Dương lịch)</label>
+            <input type="date" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Giờ sinh</label>
+            <select class="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              {hoursList.map(h => <option>{h}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-colors text-base">
+          Lập Bảng Tứ Trụ
+        </button>
+      </form>
+    </div>
+
+    <!-- Mô phỏng bảng kết quả mẫu -->
+    <div class="bg-amber-50/50 dark:bg-gray-800/50 p-6 rounded-2xl border border-amber-200/60 dark:border-gray-700">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+        <span>📖</span> Cấu Trúc Bảng Tứ Trụ Bao Gồm:
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+        <div class="bg-white dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+          <span class="text-xs text-amber-600 font-bold uppercase block mb-1">Trụ Giờ</span>
+          <p class="font-bold text-gray-800 dark:text-gray-200">Cung Con Cái & Hậu Vận</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+          <span class="text-xs text-amber-600 font-bold uppercase block mb-1">Trụ Ngày</span>
+          <p class="font-bold text-gray-800 dark:text-gray-200">Nhật Nguyên & Cung Hôn Nhân</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+          <span class="text-xs text-amber-600 font-bold uppercase block mb-1">Trụ Tháng</span>
+          <p class="font-bold text-gray-800 dark:text-gray-200">Sự Nghiệp & Anh Em</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+          <span class="text-xs text-amber-600 font-bold uppercase block mb-1">Trụ Năm</span>
+          <p class="font-bold text-gray-800 dark:text-gray-200">Tổ Tiên & Cội Nguồn</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

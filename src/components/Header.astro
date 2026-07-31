@@ -1,5 +1,7 @@
 ---
 // src/components/Header.astro
+import AuthModal from './AuthModal.astro';
+
 const navItems = [
   { name: 'Trang chủ', href: '/' },
   { name: 'Công cụ', href: '/cong-cu' },
@@ -15,7 +17,7 @@ const navItems = [
       
       {/* Cột 1: Logo */}
       <div class="flex-shrink-0 flex items-center">
-        <a href="/" class="text-2xl font-bold text-primary-600 dark:text-primary-400">
+        <a href="/" class="text-2xl font-bold text-amber-600 dark:text-amber-400">
           Mệnh Lý <span class="text-gray-900 dark:text-white">.vn</span>
         </a>
       </div>
@@ -25,7 +27,7 @@ const navItems = [
         {navItems.map((item) => (
           <a
             href={item.href}
-            class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 font-medium transition-colors"
+            class="text-gray-600 hover:text-amber-600 dark:text-gray-300 dark:hover:text-amber-400 font-medium transition-colors"
           >
             {item.name}
           </a>
@@ -34,14 +36,21 @@ const navItems = [
 
       {/* Cột 3: Nút chức năng (Đăng nhập & Dark Mode) */}
       <div class="flex items-center space-x-4">
-        <a href="/login" class="hidden sm:inline-flex text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400">
-          Đăng nhập
-        </a>
+        
+        {/* Khung hiển thị Trạng thái Đăng nhập */}
+        <div id="auth-status-container">
+          <button 
+            onclick="window.openAuthModal && window.openAuthModal()" 
+            class="hidden sm:inline-flex text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+          >
+            Đăng nhập
+          </button>
+        </div>
         
         {/* Nút chuyển Dark/Light Mode */}
         <button
           id="themeToggle"
-          class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+          class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer"
           aria-label="Toggle Dark Mode"
         >
           {/* Biểu tượng Mặt trời (Light mode) */}
@@ -59,31 +68,47 @@ const navItems = [
   </div>
 </header>
 
-<script>
-  // Script xử lý sự kiện click chuyển đổi giao diện
+{/* Component Popup Đăng nhập */}
+<AuthModal />
+
+<script is:inline>
+  // 1. Script kiểm tra trạng thái đăng nhập để thay đổi giao diện Header
+  document.addEventListener('DOMContentLoaded', () => {
+    const authContainer = document.getElementById('auth-status-container');
+    if (authContainer && window.checkIsLoggedIn && window.checkIsLoggedIn()) {
+      const email = localStorage.getItem('user_email') || 'Thành viên';
+      authContainer.innerHTML = `
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium">
+          <span class="text-amber-600 dark:text-amber-400 font-bold max-w-[120px] sm:max-w-[160px] truncate" title="${email}">👤 ${email}</span>
+          <button onclick="window.logoutUser()" class="text-xs text-red-500 hover:underline cursor-pointer">Thoát</button>
+        </div>
+      `;
+    }
+  });
+
+  // 2. Script xử lý sự kiện click chuyển đổi giao diện Dark/Light Mode
   const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
   const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
   const themeToggleBtn = document.getElementById('themeToggle');
 
-  // Đổi biểu tượng dựa trên trạng thái hiện tại (được xác định từ script trên <head>)
   if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      themeToggleLightIcon.classList.remove('hidden');
+      if (themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
   } else {
-      themeToggleDarkIcon.classList.remove('hidden');
+      if (themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
   }
 
-  themeToggleBtn.addEventListener('click', function() {
-      // Đổi biểu tượng
-      themeToggleDarkIcon.classList.toggle('hidden');
-      themeToggleLightIcon.classList.toggle('hidden');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', function() {
+        themeToggleDarkIcon.classList.toggle('hidden');
+        themeToggleLightIcon.classList.toggle('hidden');
 
-      // Thêm/Xóa class 'dark' ở thẻ html
-      if (document.documentElement.classList.contains('dark')) {
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('theme', 'light');
-      } else {
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('theme', 'dark');
-      }
-  });
+        if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+  }
 </script>

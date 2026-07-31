@@ -1,0 +1,116 @@
+---
+// src/pages/blog.astro
+import Layout from '../layouts/Layout.astro';
+
+const POSTS = [
+  {
+    title: 'Học Thuyết Âm Dương Trong Phong Thủy Mệnh Lý',
+    desc: 'Bản chất cân bằng Thái Cực, Nhu Cương và quy luật biến dịch trong đời sống hàng ngày.',
+    slug: 'am-duong',
+    category: 'Mệnh Lý Nhập Môn',
+    date: '2026-07-28',
+    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop'
+  },
+  {
+    title: 'Ngũ Hành Tương Sinh Tương Khắc & Ứng Dụng Cải Vận',
+    desc: 'Quy luật Kim - Mộc - Thủy - Hỏa - Thổ và phương pháp chọn màu sắc, vật phẩm trợ vận chuẩn xác.',
+    slug: 'ngu-hanh',
+    category: 'Ngũ Hành',
+    date: '2026-07-25',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop'
+  },
+  {
+    title: 'Bí Mật 10 Thiên Can Trong Luận Giải Tứ Trụ Bát Tự',
+    desc: 'Khám phá thuộc tính Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý.',
+    slug: 'thien-can',
+    category: 'Bát Tự Tứ Trụ',
+    date: '2026-07-20',
+    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=600&auto=format&fit=crop'
+  },
+  {
+    title: 'Phong Thủy Bát Trạch Nhập Môn: Chọn Hướng Nhà Cát Lành',
+    desc: 'Phân định Đông Tứ Mệnh, Tây Tứ Mệnh và bí quyết ứng dụng nguyên tắc Tọa Họa Hướng Cát.',
+    slug: 'bat-trach',
+    category: 'Phong Thủy Nhà Ở',
+    date: '2026-07-15',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop'
+  },
+  {
+    title: 'Cửu Cung Phi Tinh Hàng Năm & Cách Hóa Giải Sao Ngũ Hoàng',
+    desc: 'Bản đồ dịch chuyển 9 sao và phương pháp đón Cát tránh Hung hiệu quả cho gia đạo.',
+    slug: 'phi-tinh',
+    category: 'Huyền Không Phi Tinh',
+    date: '2026-07-10',
+    image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=600&auto=format&fit=crop'
+  },
+  {
+    title: 'Hạn Tam Tai, Kim Lâu & Hoang Ốc: Bí Quyết Xây Nhà An Lành',
+    desc: 'Hướng dẫn cách tính tuổi mụ, xác định các hạn đại kỵ và phương pháp mượn tuổi chuẩn phong thủy.',
+    slug: 'tam-tai',
+    category: 'Giải Hạn Phong Thủy',
+    date: '2026-07-05',
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=600&auto=format&fit=crop'
+  }
+];
+---
+
+<Layout title="Blog Phong Thủy Mệnh Lý - Cẩm Nang Bát Tự & Bát Trạch">
+  <section class="py-12 max-w-6xl mx-auto px-4">
+    
+    <!-- HEADER BLOG -->
+    <div class="text-center mb-12 space-y-3">
+      <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-600 font-bold text-xs uppercase tracking-wider">
+        📚 CẨM NANG PHONG THỦY
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white">
+        Blog <span class="text-amber-600">Mệnh Lý & Phong Thủy</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
+        Tổng hợp các bài viết chuyên sâu về Bát Tự Tứ Trụ, Bát Trạch, Kinh Dịch và Bí quyết Cải vận Phong thủy.
+      </p>
+    </div>
+
+    <!-- DANH SÁCH BÀI VIẾT BLOG -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {POSTS.map((post) => (
+        <article class="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="h-48 overflow-hidden relative">
+              <img 
+                src={post.image} 
+                alt={post.title} 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-md text-amber-400 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30">
+                {post.category}
+              </span>
+            </div>
+
+            <div class="p-6 space-y-3">
+              <div class="text-xs text-gray-400 font-medium">
+                📅 {post.date}
+              </div>
+              <h2 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-amber-600 transition-colors line-clamp-2 leading-snug">
+                {post.title}
+              </h2>
+              <p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">
+                {post.desc}
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <a 
+              href={`/kien-thuc/${post.slug}`} 
+              class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:translate-x-1 transition-transform"
+            >
+              <span>Đọc tiếp bài viết</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </section>
+</Layout>

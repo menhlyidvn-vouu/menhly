@@ -1,0 +1,117 @@
+// prisma/schema.prisma (hoặc Supabase Tables)
+
+// 1. Người dùng & Phân quyền
+model User {
+  id            String          @id @default(uuid())
+  email         String          @unique
+  passwordHash  String
+  fullName      String?
+  phone         String?
+  isPremium     Boolean         @default(false)
+  birthCharts   BirthChart[]
+  searchHistory SearchHistory[]
+  favorites     Favorite[]
+  comments      Comment[]
+  payments      Payment[]
+  createdAt     DateTime        @default(now())
+}
+
+// 2. Bài viết & Blog
+model Article {
+  id         String    @id @default(uuid())
+  title      String
+  slug       String    @unique
+  content    String
+  categoryId String
+  authorId   String
+  category   Category  @relation(fields: [categoryId], references: [id])
+  author     Author    @relation(fields: [authorId], references: [id])
+  tags       Tag[]
+  comments   Comment[]
+  createdAt  DateTime  @default(now())
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String
+  slug     String    @unique
+  articles Article[]
+}
+
+model Author {
+  id       String    @id @default(uuid())
+  name     String
+  bio      String?
+  articles Article[]
+}
+
+model Tag {
+  id       String    @id @default(uuid())
+  name     String
+  articles Article[]
+}
+
+// 3. Dữ liệu Mệnh lý & Lá số Bát tự
+model BirthChart {
+  id          String   @id @default(uuid())
+  userId      String?
+  fullName    String
+  gender      String // MALE | FEMALE
+  birthDate   DateTime
+  solarDate   String
+  lunarDate   String
+  canChiYear  String // Trụ Năm
+  canChiMonth String // Trụ Tháng
+  canChiDay   String // Trụ Ngày
+  canChiHour  String // Trụ Giờ
+  cungPhi     String
+  dungThan    String
+  chartData   Json // Chi tiết 4 trụ, thần sát, đại vận dạng JSON
+  user        User?    @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Compatibility {
+  id          String @id @default(uuid())
+  person1Data Json
+  person2Data Json
+  score       Float
+  analysis    String
+}
+
+// 4. Lịch sử, Tương tác & Thanh toán Premium
+model SearchHistory {
+  id        String   @id @default(uuid())
+  userId    String?
+  keyword   String
+  type      String // PHONE | BIRTH_CHART | HOUSE_DIRECTION
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id])
+}
+
+model Comment {
+  id        String  @id @default(uuid())
+  articleId String
+  userId    String
+  content   String
+  article   Article @relation(fields: [articleId], references: [id])
+  user      User    @relation(fields: [userId], references: [id])
+}
+
+model Favorite {
+  id       String @id @default(uuid())
+  userId   String
+  targetId String // ID của bài viết hoặc lá số yêu thích
+  type     String // ARTICLE | CHART
+  user     User   @relation(fields: [userId], references: [id])
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  userId    String
+  amount    Float
+  status    String // PENDING | SUCCESS | FAILED
+  provider  String // VNPAY | MOMO | BANK
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}

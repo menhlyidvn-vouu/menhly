@@ -1,0 +1,137 @@
+---
+// src/pages/cong-cu/mau-sac.astro
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Xem Màu Hợp Mệnh - Mệnh Lý">
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+        Tra Cứu <span class="text-primary-600 dark:text-primary-400">Màu Sắc Phong Thủy</span>
+      </h1>
+      <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
+        Ứng dụng quy luật tương sinh tương khắc để lựa chọn màu sắc mang lại cát tường, vượng khí cho không gian sống và vật dụng hàng ngày.
+      </p>
+    </div>
+
+    <!-- Form nhập liệu -->
+    <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 max-w-md mx-auto">
+      <form id="mauSacForm" class="space-y-6">
+        <div>
+          <label class="block text-base font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Năm sinh (Âm lịch)
+          </label>
+          <input type="number" id="namSinh" required placeholder="VD: 1989" class="w-full px-5 py-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all text-lg" />
+        </div>
+        <button type="submit" class="w-full py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl transition-all shadow-lg text-lg">
+          Xem Màu Hợp Mệnh
+        </button>
+      </form>
+    </div>
+
+    <!-- Kết quả -->
+    <div id="resultArea" class="hidden mt-10 space-y-8">
+      <div class="text-center p-6 bg-primary-50 dark:bg-gray-800 rounded-2xl border border-primary-100 dark:border-gray-700">
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+          Bản mệnh: <span id="menhText" class="text-primary-600 dark:text-primary-400"></span>
+        </h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6" id="colorGrids">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('mauSacForm');
+    const resultArea = document.getElementById('resultArea');
+    const menhText = document.getElementById('menhText');
+    const colorGrids = document.getElementById('colorGrids');
+
+    const CAN = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+    const CHI = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+    const HANH = ['Kim', 'Thủy', 'Hỏa', 'Thổ', 'Mộc'];
+
+    // Dữ liệu màu sắc ngũ hành (Sử dụng mã màu Tailwind)
+    const colorData = {
+      'Kim': {
+        tuongSinh: { name: 'Thổ sinh Kim', colors: [{n: 'Vàng đất', c: 'bg-yellow-600'}, {n: 'Nâu', c: 'bg-amber-900'}] },
+        tuongHop: { name: 'Kim hòa Kim', colors: [{n: 'Trắng', c: 'bg-white border'}, {n: 'Xám', c: 'bg-gray-400'}] },
+        tuongKhac: { name: 'Hỏa khắc Kim', colors: [{n: 'Đỏ', c: 'bg-red-600'}, {n: 'Hồng', c: 'bg-pink-500'}] }
+      },
+      'Mộc': {
+        tuongSinh: { name: 'Thủy sinh Mộc', colors: [{n: 'Đen', c: 'bg-gray-900'}, {n: 'Xanh dương', c: 'bg-blue-600'}] },
+        tuongHop: { name: 'Mộc hòa Mộc', colors: [{n: 'Xanh lá', c: 'bg-green-500'}] },
+        tuongKhac: { name: 'Kim khắc Mộc', colors: [{n: 'Trắng', c: 'bg-white border'}, {n: 'Xám', c: 'bg-gray-400'}] }
+      },
+      'Thủy': {
+        tuongSinh: { name: 'Kim sinh Thủy', colors: [{n: 'Trắng', c: 'bg-white border'}, {n: 'Xám', c: 'bg-gray-400'}] },
+        tuongHop: { name: 'Thủy hòa Thủy', colors: [{n: 'Đen', c: 'bg-gray-900'}, {n: 'Xanh dương', c: 'bg-blue-600'}] },
+        tuongKhac: { name: 'Thổ khắc Thủy', colors: [{n: 'Vàng đất', c: 'bg-yellow-600'}, {n: 'Nâu', c: 'bg-amber-900'}] }
+      },
+      'Hỏa': {
+        tuongSinh: { name: 'Mộc sinh Hỏa', colors: [{n: 'Xanh lá', c: 'bg-green-500'}] },
+        tuongHop: { name: 'Hỏa hòa Hỏa', colors: [{n: 'Đỏ', c: 'bg-red-600'}, {n: 'Hồng', c: 'bg-pink-500'}, {n: 'Tím', c: 'bg-purple-600'}] },
+        tuongKhac: { name: 'Thủy khắc Hỏa', colors: [{n: 'Đen', c: 'bg-gray-900'}, {n: 'Xanh dương', c: 'bg-blue-600'}] }
+      },
+      'Thổ': {
+        tuongSinh: { name: 'Hỏa sinh Thổ', colors: [{n: 'Đỏ', c: 'bg-red-600'}, {n: 'Hồng', c: 'bg-pink-500'}, {n: 'Tím', c: 'bg-purple-600'}] },
+        tuongHop: { name: 'Thổ hòa Thổ', colors: [{n: 'Vàng đất', c: 'bg-yellow-600'}, {n: 'Nâu', c: 'bg-amber-900'}] },
+        tuongKhac: { name: 'Mộc khắc Thổ', colors: [{n: 'Xanh lá', c: 'bg-green-500'}] }
+      }
+    };
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const year = parseInt((document.getElementById('namSinh') as HTMLInputElement).value);
+        if (!year) return;
+
+        // Tính mệnh
+        const canValue = [4, 4, 5, 5, 1, 1, 2, 2, 3, 3][year % 10];
+        const chiValue = [1, 1, 2, 2, 0, 0, 1, 1, 2, 2, 0, 0][year % 12];
+        let hanhValue = canValue + chiValue;
+        if (hanhValue > 5) hanhValue -= 5;
+        
+        const tenCan = CAN[year % 10];
+        const tenChi = CHI[year % 12];
+        const tenHanh = HANH[hanhValue - 1];
+        
+        menhText!.textContent = `${tenCan} ${tenChi} - Hành ${tenHanh}`;
+        
+        const data = colorData[tenHanh as keyof typeof colorData];
+
+        // Hàm render khối màu
+        const renderBlock = (title: string, obj: any, borderColor: string, icon: string) => `
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border-t-4 ${borderColor} shadow-md hover:shadow-lg transition-shadow">
+            <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2 flex items-center">
+              <span class="mr-2">${icon}</span> ${title}
+            </h4>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">${obj.name}</p>
+            <div class="flex flex-wrap gap-4">
+              ${obj.colors.map((color: any) => `
+                <div class="flex flex-col items-center">
+                  <div class="w-12 h-12 rounded-full ${color.c} shadow-inner mb-2 border border-gray-200 dark:border-gray-700"></div>
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">${color.n}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        colorGrids!.innerHTML = `
+          ${renderBlock('Màu Tương Sinh (Đại Cát)', data.tuongSinh, 'border-green-500', '🌱')}
+          ${renderBlock('Màu Bản Mệnh (Thứ Cát)', data.tuongHop, 'border-blue-500', '✨')}
+          ${renderBlock('Màu Tương Khắc (Đại Hung)', data.tuongKhac, 'border-red-500', '⚠️')}
+        `;
+
+        resultArea!.classList.remove('hidden');
+      });
+    }
+  });
+</script>

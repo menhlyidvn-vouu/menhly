@@ -1,0 +1,338 @@
+---
+// src/pages/kien-thuc/[slug].astro
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+
+const { slug } = Astro.params;
+
+// TỔNG HỢP TOÀN BỘ 17 BÀI VIẾT HỆ THỐNG KIẾN THỨC PHONG THỦY MỆNH LÝ
+const KNOWLEDGE_BASE: Record<string, { title: string; desc: string; content: string }> = {
+  'am-duong': {
+    title: 'Học Thuyết Âm Dương Trong Phong Thủy Mệnh Lý',
+    desc: 'Bản chất cân bằng Thái Cực, Nhu Cương và quy luật biến dịch trong đời sống.',
+    content: `
+      <p>Học thuyết Âm Dương là nền tảng triết học cốt lõi của Phong Thủy, Bát Tự và Y học cổ truyền Phương Đông. Mọi vạn vật trong vũ trụ đều được vận hành dựa trên hai trạng thái đối lập nhưng thống nhất: <strong>Âm</strong> (tĩnh, lạnh, tối, nhu) và <strong>Dương</strong> (động, nóng, sáng, cương).</p>
+      
+      <h3>1. 4 Quy Luật Cơ Bản Của Âm Dương</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Âm Dương Đối Lập:</strong> Hai mặt luôn mâu thuẫn và chế ngự lẫn nhau (VD: Đêm - Ngày, Thủy - Hỏa).</li>
+        <li><strong>Âm Dương Hỗ Căn:</strong> Âm Dương nương tựa vào nhau để tồn tại, không cái nào tồn tại đơn độc.</li>
+        <li><strong>Âm Dương Tiêu Trưởng:</strong> Sự suy giảm của mặt này là tiền đề phát triển của mặt kia (Đêm dài thì Ngày ngắn).</li>
+        <li><strong>Âm Dương Biến Dịch:</strong> Khi Âm đạt đến cực điểm sẽ chuyển hóa thành Dương và ngược lại.</li>
+      </ul>
+
+      <h3>2. Ứng Dụng Âm Dương Trong Luận Giải Bát Tự</h3>
+      <p>Trong lá số Bát Tự Tứ Trụ, sự mất cân bằng Âm Dương sẽ ảnh hưởng trực tiếp tới tính cách và vận trình gia chủ. Người lá số <strong>Thuần Dương</strong> thường quyết đoán, bộc trực nhưng dễ nóng nảy; người lá số <strong>Thuần Âm</strong> thường điềm tĩnh, sâu sắc nhưng hay khép kín nội tâm.</p>
+
+      <h3>3. Phương Pháp Cân Bằng Âm Dương Nhà Ở</h3>
+      <p>Ngôi nhà quá thiếu ánh sáng tự nhiên sẽ sinh ra Âm khí nặng, khiến tinh thần người ở u uất. Ngược lại, nhà quá nắng nóng sẽ tạo Dương khí vượng, gây bất hòa. Cân bằng ánh sáng, cây xanh và thông gió là chìa khóa giữ trạch khí an lành.</p>
+    `
+  },
+  'ngu-hanh': {
+    title: 'Học Thuyết Ngũ Hành Tương Sinh Tương Khắc',
+    desc: 'Quy luật Kim - Mộc - Thủy - Hỏa - Thổ và phương pháp chọn màu sắc, vật phẩm trợ vận.',
+    content: `
+      <p>Ngũ Hành bao gồm 5 yếu tố tự nhiên: <strong>Kim (Kim loại), Mộc (Cây cối), Thủy (Nước), Hỏa (Lửa), Thổ (Đất)</strong>. Đây là cấu trúc căn bản vận hành năng lượng trong phong thủy ứng dụng.</p>
+
+      <h3>1. Quy Luật Tương Sinh & Tương Khắc</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Vòng Tương Sinh (Bồi dưỡng, nâng đỡ):</strong> Mộc sinh Hỏa $\rightarrow$ Hỏa sinh Thổ $\rightarrow$ Thổ sinh Kim $\rightarrow$ Kim sinh Thủy $\rightarrow$ Thủy sinh Mộc.</li>
+        <li><strong>Vòng Tương Khắc (Chế ngự, kiểm soát):</strong> Mộc khắc Thổ $\rightarrow$ Thổ khắc Thủy $\rightarrow$ Thủy khắc Hỏa $\rightarrow$ Hỏa khắc Kim $\rightarrow$ Kim khắc Mộc.</li>
+      </ul>
+
+      <h3>2. Quy Luật Tương Thừa & Tương Vũ</h3>
+      <p>Khi một hành quá mạnh sẽ lấn áp hành bị nó khắc (Tương thừa), hoặc hành yếu không chế ngự được hành mạnh mà bị phản phệ (Tương vũ). Ví dụ: Thủy khắc Hỏa, nhưng Hỏa quá lớn sẽ làm Thủy cạn khô.</p>
+
+      <h3>3. Ứng Dụng Ngũ Hành Trợ Vận Bản Mệnh</h3>
+      <p>Xác định Mệnh Nạp Âm giúp gia chủ chọn màu sơn nhà, trang phục và số tài khoản ngân hàng tương sinh để bổ khuyết năng lượng kuyết thiếu trong lá số Bát Tự.</p>
+    `
+  },
+  'thien-can': {
+    title: '10 Thiên Can Trong Bát Tự & Mệnh Lý',
+    desc: 'Đặc tính của Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý.',
+    content: `
+      <p>10 Thiên Can tượng trưng cho phần khí biểu hiện ra bên ngoài của Bát Tự. Thiên Can phân định rõ ràng thuộc tính Âm Dương và Ngũ Hành.</p>
+
+      <h3>1. Bảng Phân Loại 10 Thiên Can</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Giáp (Dương Mộc) & Ất (Âm Mộc):</strong> Đại diện cho cây cổ thụ và hoa cỏ mềm mại.</li>
+        <li><strong>Bính (Dương Hỏa) & Đinh (Âm Hỏa):</strong> Đại diện cho ánh mặt trời và ngọn đèn ban đêm.</li>
+        <li><strong>Mậu (Dương Thổ) & Kỷ (Âm Thổ):</strong> Đại diện cho đất núi đồi và đất đồng bằng phù sa.</li>
+        <li><strong>Canh (Dương Kim) & Tân (Âm Kim):</strong> Đại diện cho sắt thép quặng mỏ và vàng bạc châu báu.</li>
+        <li><strong>Nhâm (Dương Thủy) & Quý (Âm Thủy):</strong> Đại diện cho đại dương sông lớn và giọt sương mưa rào.</li>
+      </ul>
+
+      <h3>2. Quan Hệ Hợp - Xung Của Thiên Can</h3>
+      <p>Cặp Can Hợp: <em>Giáp - Kỷ hợp Thổ, Ất - Canh hợp Kim, Bính - Tân hợp Thủy, Đinh - Nhâm hợp Mộc, Mậu - Quý hợp Hỏa</em>. Biết Can hợp giúp hóa giải xung khắc trên trụ ngày lá số.</p>
+    `
+  },
+  'dia-chi': {
+    title: '12 Địa Chi & Mối Tương Quan Tứ Trụ',
+    desc: 'Bí mật 12 con giáp Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi.',
+    content: `
+      <p>12 Địa Chi ứng với 12 con giáp và 12 canh giờ trong ngày. Địa Chi chứa đựng <strong>Tàng Can (Can ẩn giấu)</strong>, đại diện cho phần gộc rễ, nội tâm và sức khỏe của gia chủ.</p>
+
+      <h3>1. Thuộc Tính Ngũ Hành 12 Địa Chi</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Hành Mộc:</strong> Dần, Mão.</li>
+        <li><strong>Hành Hỏa:</strong> Tỵ, Ngọ.</li>
+        <li><strong>Hành Kim:</strong> Thân, Dậu.</li>
+        <li><strong>Hành Thủy:</strong> Hợi, Tý.</li>
+        <li><strong>Hành Thổ:</strong> Sửu, Thìn, Mùi, Tuất (Tứ quý thổ).</li>
+      </ul>
+
+      <h3>2. Ý Nghĩa Địa Chi Trong Luận Đoán Tứ Trụ</h3>
+      <p>Địa Chi ở Trụ Tháng phản ánh Mệnh Lệnh (Năng lượng mùa sinh), quyết định vượng suy của Nhật Chủ. Địa Chi ở Trụ Ngày chính là Cung Hôn Nhân của bản mệnh.</p>
+    `
+  },
+  'luc-thap-hoa-giap': {
+    title: 'Lục Thập Hoa Giáp & Chu Kỳ 60 Năm',
+    desc: 'Sự kết hợp giữa 10 Thiên Can và 12 Địa Chi hình thành bảng Nạp Âm.',
+    content: `
+      <p>Lục Thập Hoa Giáp là chu kỳ 60 tổ hợp phối hợp giữa 10 Thiên Can và 12 Địa Chi (bắt đầu từ Giáp Tý và kết thúc tại Quý Hợi). Đây là cơ sở xác định Mệnh Nạp Âm cho từng năm sinh.</p>
+
+      <h3>1. Cấu Trúc Bảng Lục Thập Hoa Giáp</h3>
+      <p>Do Can và Chi cùng dấu Âm/Dương mới kết hợp được với nhau, nên 10 Can và 12 Chi tạo ra đúng 60 cặp phối hợp khác nhau. Sau 60 năm, vòng tuần hoàn lại lặp lại (gọi là vòng Đáo Tuế).</p>
+
+      <h3>2. Bảng 30 Mệnh Nạp Âm Chi Tiết</h3>
+      <p>Mỗi cặp 2 năm liên tiếp sẽ chia sẻ chung 1 Nạp Âm (VD: Hải Trung Kim, Lô Trung Hỏa, Đại Lâm Mộc...). Nạp Âm đại diện cho khí chất đặc trưng của thế hệ sinh năm đó.</p>
+    `
+  },
+  'bat-quai': {
+    title: 'Bát Quái Toàn Thư Trong Phong Thủy Ứng Dụng',
+    desc: 'Ý nghĩa Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn và Tiên Thiên / Hậu Thiên Bát Quái.',
+    content: `
+      <p>Bát Quái gồm 8 quẻ cơ bản biểu thị cho các hiện tượng tự nhiên và gia đạo: <strong>Càn (Trời), Khôn (Đất), Chấn (Sấm), Tốn (Gió), Khảm (Nước), Ly (Lửa), Cấn (Núi), Đoài (Đầm)</strong>.</p>
+
+      <h3>1. Tiên Thiên & Hậu Thiên Bát Quái</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Tiên Thiên Bát Trái (Phục Hy):</strong> Dùng giải thích quy luật vũ trụ, cân bằng Âm Dương nguyên thủy.</li>
+        <li><strong>Hậu Thiên Bát Quái (Văn Vương):</strong> Dùng định hướng không gian, đất đai, nhà ở và xem hướng Cung Phi.</li>
+      </ul>
+
+      <h3>2. Ứng Dụng Chọn Hướng Nhà Theo Cung Phi</h3>
+      <p>Tùy theo Cung Phi gia chủ rơi vào quẻ nào trong Bát Quái Hậu Thiên để xác định nhóm Đông Tứ Trạch hay Tây Tứ Trạch.</p>
+    `
+  },
+  'kinh-dich': {
+    title: 'Kinh Dịch Học & 64 Quẻ Cát Hung',
+    desc: 'Nghệ thuật luận đoán thời cơ, họa phúc và phương pháp ứng xử tối ưu.',
+    content: `
+      <p>Kinh Dịch là cuốn bách khoa toàn thư về quy luật biến đổi của vạn vật. Chồng hai quẻ Bát Quái lên nhau tạo thành <strong>64 Quẻ Kinh Dịch</strong> phản ánh chi tiết mọi tình huống trong đời sống.</p>
+
+      <h3>1. Cấu Trúc Một Quẻ Dịch</h3>
+      <p>Mỗi quẻ Dịch gồm có Thượng quẻ (quẻ trên), Hạ quẻ (quẻ dưới) và 6 Hào (tính từ dưới lên). Sự biến đổi của các Hào tượng trưng cho sự chuyển biến vận thế.</p>
+
+      <h3>2. Ứng Dụng Bói Sim & Biển Số Xe Kinh Dịch</h3>
+      <p>Bằng cách chia các con số trên Sim điện thoại hoặc Biển số xe để tính Thượng quẻ và Hạ quẻ, ta xác định được dãy số đó mang quẻ Cát (Đại Cát, Cát) hay quẻ Hung đối với sự nghiệp.</p>
+    `
+  },
+  'bat-trach': {
+    title: 'Phong Thủy Bát Trạch Nhập Môn & Ứng Dụng',
+    desc: 'Xác định Đông Tứ Mệnh, Tây Tứ Mệnh và 8 Cung Cát Hung.',
+    content: `
+      <p>Bát Trạch là phương pháp phong thủy nhà ở dựa vào Cung Phi Bát Trạch để chia con người và hướng nhà làm hai nhóm lớn: <strong>Đông Tứ Trạch</strong> và <strong>Tây Tứ Trạch</strong>.</p>
+
+      <h3>1. 8 Cung Cát Hung Trong Bát Trạch</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong class="text-emerald-600">4 Cung Cát:</strong> Sinh Khí (Tài lộc), Thiên Y (Sức khỏe), Diên Niên (Gia đạo), Phục Vị (Bình an).</li>
+        <li><strong class="text-red-600">4 Cung Hung:</strong> Họa Hại (Thị phi), Lục Sát (Tranh chấp), Ngũ Quỷ (Mất mát), Tuyệt Mệnh (Trổ tai).</li>
+      </ul>
+
+      <h3>2. Quy Tắc "Tọa Họa Hướng Cát"</h3>
+      <p>Bố trí bếp, nhà vệ sinh đặt ở hướng cung Hung để đè nén năng lượng xấu, còn cửa chính, phòng ngủ, bàn thờ quay về hướng cung Cát để đón vượng khí.</p>
+    `
+  },
+  'huyen-khong': {
+    title: 'Phong Thủy Huyền Không Học Toàn Tập',
+    desc: 'Sự tương tác giữa Thời Gian (Tam Nguyên Cửu Vận) và Không Gian nhà ở.',
+    content: `
+      <p>Huyền Không Phong Thủy là trường phái cao cấp kết hợp giữa yếu tố <strong>Thời Gian (Vận số)</strong> và <strong>Không Gian (Hướng nhà)</strong> để lập bản đồ Tinh Bàn cho công trình.</p>
+
+      <h3>1. Khái Niệm Tam Nguyên Cửu Vận</h3>
+      <p>Mỗi chu kỳ lớn gồm 180 năm, chia làm 3 Nguyên (Thượng, Trung, Hạ) và 9 Vận (Mỗi vận 20 năm). Hiện nay thế giới đang ở <strong>Vận 9 (2024 - 2043) thuộc hành Hỏa</strong>.</p>
+
+      <h3>2. Nguyên Lý Lập Tinh Bàn Huyền Không</h3>
+      <p>Căn cứ vào Năm xây dựng (xác định Vận) và Tọa Độ Hướng Nhà chính xác bằng la bàn để phân bố 9 ngôi sao (Phi tinh) lên 9 ô Cửu Cung.</p>
+    `
+  },
+  'phi-tinh': {
+    title: 'Cửu Cung Phi Tinh Hàng Năm & Cách Hóa Giải',
+    desc: 'Bản đồ dịch chuyển 9 sao và phương pháp đón Cát tránh Hung.',
+    content: `
+      <p>Cửu Cung Phi Tinh nghiên cứu đường đi của 9 ngôi sao (Nhất Bạch, Nhị Hắc, Tam Bích, Tứ Lục, Ngũ Hoàng, Lục Bạch, Thất Xích, Bát Bạch, Cửu Tử) di chuyển trên mặt bằng nhà ở theo từng năm.</p>
+
+      <h3>1. Nhận Diện Các Sao Cát Hung</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Sao Cát:</strong> Nhất Bạch (Sự nghiệp), Tứ Lục (Học hành), Lục Bạch (Quý nhân), Cửu Tử (Hỷ sự, vượng tài).</li>
+        <li><strong>Sao Hung:</strong> Nhị Hắc (Bệnh tật), Tam Bích (Thị phi), Thất Xích (Mất trộm), Ngũ Hoàng (Đại sát hưng vong).</li>
+      </ul>
+
+      <h3>2. Cách Hóa Giải Sao Ngũ Hoàng Đại Sát</h3>
+      <p>Nơi sao Ngũ Hoàng bay đến cần giữ tĩnh lặng, tránh động thổ hay sửa chữa. Sử dụng vật phẩm hành Kim (chuông gió kim loại, tháp Văn Xương) để xả bớt khí Thổ cực độc của sao Ngũ Hoàng.</p>
+    `
+  },
+  'tam-hop': {
+    title: 'Bộ Môn Tam Hợp Trong Tử Vi & Bát Tự',
+    desc: 'Thân - Tý - Thìn, Tỵ - Dậu - Sửu, Dần - Ngọ - Tuất, Hợi - Mão - Mùi.',
+    content: `
+      <p>Tam Hợp là hiện tượng 3 Địa Chi hợp lại tạo thành một cục Ngũ Hành mạnh mẽ. Nhóm tuổi Tam Hợp có cùng lý tưởng, dễ dàng nâng đỡ và thấu hiểu lẫn nhau trong công việc và cuộc sống.</p>
+
+      <h3>1. 4 Bộ Cục Tam Hợp</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Thân - Tý - Thìn:</strong> Tam hợp Thủy Cục (Năng động, linh hoạt).</li>
+        <li><strong>Tỵ - Dậu - Sửu:</strong> Tam hợp Kim Cục (Nguyên tắc, nguyên khôi).</li>
+        <li><strong>Dần - Ngọ - Tuất:</strong> Tam hợp Hỏa Cục (Nhiệt huyết, sáng tạo).</li>
+        <li><strong>Hợi - Mão - Mùi:</strong> Tam hợp Mộc Cục (Ôn hòa, nhân ái).</li>
+      </ul>
+
+      <h3>2. Ứng Dụng Tam Hợp Chọn Đối Tác Hợp Làm Ăn</h3>
+      <p>Chọn người thuộc tuổi Tam Hợp giúp gia tăng sự tin tưởng, giảm thiểu xung đột và thúc đẩy công việc kinh doanh phát triển bền vững.</p>
+    `
+  },
+  'luc-hop': {
+    title: 'Cặp Tuổi Lục Hợp Quý Nhân Trợ Vận',
+    desc: '6 cặp Địa Chi Nhị Hợp mang lại may mắn và quý nhân phù trợ.',
+    content: `
+      <p>Lục Hợp (Nhị Hợp) là 6 cặp Địa Chi âm dương hòa hợp, âm dương tương hút. Người mang tuổi Lục Hợp chính là Quý Nhân mang tới sự hỗ trợ ngầm cho bản mệnh.</p>
+
+      <h3>1. 6 Cặp Tuổi Lục Hợp</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Tý - Sửu (Thổ)</li>
+        <li>Dần - Hợi (Mộc)</li>
+        <li>Mão - Tuất (Hỏa)</li>
+        <li>Thìn - Dậu (Kim)</li>
+        <li>Tỵ - Thân (Thủy)</li>
+        <li>Ngọ - Mùi (Thái Dương & Thái Âm)</li>
+      </ul>
+
+      <h3>2. Sử Dụng Linh Vật Lục Hợp Trợ Vận</h3>
+      <p>Đeo móc khóa hoặc trang sức mang hình linh vật Lục Hợp với tuổi bản mệnh giúp thu hút bình an, hóa giải hạn xấu trong năm.</p>
+    `
+  },
+  'luc-xung': {
+    title: 'Lục Xung & Cách Hóa Giải Xung Khắc Đời Sống',
+    desc: '6 cặp tuổi đối xung và phương pháp dung hòa phong thủy.',
+    content: `
+      <p>Lục Xung là 6 cặp Địa Chi đối diện nhau 180 độ trên la bàn, tạo ra xung lực va chạm mãnh liệt gây ra bất đồng ý kiến, tranh chấp hoặc hao tổn sức khỏe.</p>
+
+      <h3>1. 6 Cặp Tuổi Lục Xung</h3>
+      <p>Tý - Ngọ, Sửu - Mùi, Dần - Thân, Mão - Dậu, Thìn - Tuất, Tỵ - Hợi.</p>
+
+      <h3>2. Phương Pháp Dung Hòa Nhờ "Hành Trung Gian"</h3>
+      <p>Để hóa giải xung khắc giữa 2 tuổi (VD: Chồng Tý - Vợ Ngọ xung khắc Thủy/Hỏa), có thể sinh con hoặc sử dụng yếu tố Ngũ Hành trung gian (Mộc) để làm cầu nối tương sinh: Thủy sinh Mộc $\rightarrow$ Mộc sinh Hỏa.</p>
+    `
+  },
+  'tam-tai': {
+    title: 'Hạn Tam Tai & Phương Pháp Hóa Giải',
+    desc: 'Bản chất 3 năm hạn liên tiếp và cách giữ gìn tài lộc, bình an.',
+    content: `
+      <p>Tam Tai là hạn 3 năm liên tiếp đến với mỗi nhóm tuổi theo chu kỳ 12 năm. Trong 3 năm Tam Tai, gia chủ cần cẩn trọng tài chính và giữ sức khỏe.</p>
+
+      <h3>1. Bảng Nhóm Tuổi Phạm Tam Tai</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Tuổi <strong>Thân - Tý - Thìn</strong>: Phạm Tam Tai vào năm <strong>Dần - Mão - Thìn</strong>.</li>
+        <li>Tuổi <strong>Dần - Ngọ - Tuất</strong>: Phạm Tam Tai vào năm <strong>Thân - Dậu - Tuất</strong>.</li>
+        <li>Tuổi <strong>Hợi - Mão - Mùi</strong>: Phạm Tam Tai vào năm <strong>Tỵ - Ngọ - Mùi</strong>.</li>
+        <li>Tuổi <strong>Tỵ - Dậu - Sửu</strong>: Phạm Tam Tai vào năm <strong>Hợi - Tý - Sửu</strong>.</li>
+      </ul>
+
+      <h3>2. Mức Độ Nặng Nhẹ Từng Năm Tam Tai</h3>
+      <p>Năm đầu Tam Tai không nên bắt đầu công việc lớn; Năm giữa Tam Tai không nên dừng việc đang làm dở dang; Năm cuối Tam Tai không nên kết thúc việc quan trọng ngay.</p>
+    `
+  },
+  'kim-lau': {
+    title: 'Hạn Kim Lâu & Cách Tính Tuổi Làm Nhà, Cưới Hỏi',
+    desc: 'Phân tích Kim Lâu Thân, Thê, Tử, Súc và phương pháp mượn tuổi.',
+    content: `
+      <p>Hạn Kim Lâu là khái niệm dân gian dùng để tính tuổi kỵ khi mạo hiểm thực hiện các đại sự như kết hôn hoặc làm nhà.</p>
+
+      <h3>1. Công Thức Tính Kim Lâu</h3>
+      <p>Lấy <strong>Tuổi Mụ (Năm xem - Năm sinh + 1)</strong> chia cho 9:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Dư 1: Phạm Kim Lâu Thân (Hại cho bản thân).</li>
+        <li>Dư 3: Phạm Kim Lâu Thê (Hại cho vợ).</li>
+        <li>Dư 6: Phạm Kim Lâu Tử (Hại cho con cái).</li>
+        <li>Dư 8: Phạm Kim Lâu Súc (Hại cho gia súc, kinh tế).</li>
+      </ul>
+
+      <h3>2. Giải Pháp "Mượn Tuổi Làm Nhà"</h3>
+      <p>Năm phạm Kim Lâu nếu bắt buộc phải khởi công xây nhà, gia chủ có thể nhờ một người nam giới trong dòng họ không phạm Kim Lâu, Hoang Ốc, Tam Tai đứng ra làm lễ động thổ.</p>
+    `
+  },
+  'hoang-oc': {
+    title: 'Hạn Hoang Ốc Khi Xây Nhà & Cấu Trúc 6 Cung',
+    desc: 'Nhất Cát, Nhị Nghi, Tam Địa Sát, Tứ Tấn Tài, Ngũ Thọ Tử, Lục Hoang Ốc.',
+    content: `
+      <p>Hoang Ốc có nghĩa là "Nhà hoang". Xem Hoang Ốc nhằm đảm bảo ngôi nhà mới xây mang lại sinh khí tốt, tránh ngôi nhà lạnh lẽo u ám.</p>
+
+      <h3>1. 6 Cung Trong Hoang Ốc</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong class="text-emerald-600">1. Nhất Cát (Tốt):</strong> Xây nhà xong có chốn an cư, vạn sự hanh thông.</li>
+        <li><strong class="text-emerald-600">2. Nhị Nghi (Tốt):</strong> Xây nhà mang lại giàu có, hưng vượng.</li>
+        <li><strong class="text-red-600">3. Tam Địa Sát (Xấu):</strong> Dễ sinh bệnh tật, tai ươm.</li>
+        <li><strong class="text-emerald-600">4. Tứ Tấn Tài (Tốt):</strong> Phúc lộc gia tăng, làm ăn phát đạt.</li>
+        <li><strong class="text-red-600">5. Ngũ Thọ Tử (Xấu):</strong> Gia đạo ly tán, tổn hại sức khỏe.</li>
+        <li><strong class="text-red-600">6. Lục Hoang Ốc (Xấu):</strong> Công danh lận đận, khó thành.</li>
+      </ul>
+    `
+  },
+  'thai-tue': {
+    title: 'Hạn Thái Tuế & Phương Pháp An Thái Tuế Chi Tiết',
+    desc: 'Trị Thái Tuế, Xung Thái Tuế, Hại Thái Tuế, Phá Thái Tuế, Hình Thái Tuế.',
+    content: `
+      <p>Thái Tuế (Thái Tuế Tinh Quân) vừa là tên một ngôi sao, vừa là vị thần cai quản toàn bộ cát hung của nhân gian trong suốt một năm.</p>
+
+      <h3>1. Các Dạng Phạm Thái Tuế</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Trị Thái Tuế (Trùng tuổi năm hiện tại):</strong> Vận trình biến động, tâm tư bất an.</li>
+        <li><strong>Xung Thái Tuế (Tuổi đối xung):</strong> Bạn bè/đối tác dễ phản trắc, di chuyển nhiều.</li>
+        <li><strong>Hại Thái Tuế:</strong> Dễ bị tiểu nhân dèm pha, gặp thị phi rắc rối.</li>
+        <li><strong>Hình Thái Tuế:</strong> Cẩn trọng vấn đề pháp lý, hợp đồng giấy tờ.</li>
+      </ul>
+
+      <h3>2. Lời Khuyên Khi Phạm Thái Tuế</h3>
+      <p>Năm phạm Thái Tuế gia chủ nên hành sự cẩn trọng, làm nhiều việc thiện giúp đỡ cộng đồng, giữ tinh thần lạc quan và dâng lễ Cầu An đầu năm tại các chùa.</p>
+    `
+  }
+};
+
+const article = KNOWLEDGE_BASE[slug || ''] || {
+  title: 'Kiến Thức Phong Thủy Mệnh Lý',
+  desc: 'Tìm hiểu hệ thống kiến thức Bát Tự, Tứ Trụ và Bát Trạch.',
+  content: '<p>Nội dung đang được hệ thống cập nhật và tổng hợp từ các bản thư cổ phong thủy.</p>'
+};
+---
+
+<Layout title={`${article.title} - Mệnh Lý .vn`}>
+  <section class="py-12 max-w-4xl mx-auto px-4">
+    
+    <!-- HEADER BÀI VIẾT -->
+    <div class="mb-8 border-b border-gray-200 dark:border-gray-700 pb-6">
+      <a href="/" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">
+        ← Trở về Trang chủ
+      </a>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mt-3">
+        {article.title}
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-2 text-base">
+        {article.desc}
+      </p>
+    </div>
+
+    <!-- NỘI DUNG CHI TIẾT -->
+    <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed text-sm sm:text-base">
+      <div fragment set:html={article.content} />
+    </div>
+
+    <!-- KHUNG TRA CỨU LIÊN QUAN -->
+    <div class="mt-10 text-center bg-gradient-to-r from-amber-500/10 to-amber-600/10 p-8 rounded-3xl border border-amber-500/20">
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Bạn muốn luận giải lá số cá nhân?</h3>
+      <a href="/cong-cu/bat-tu" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md text-sm transition-all">
+        🔮 Lập Lá Số Bát Tự Ngay
+      </a>
+    </div>
+
+  </section>
+</Layout>

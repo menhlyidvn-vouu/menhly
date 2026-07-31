@@ -1,0 +1,146 @@
+---
+// src/pages/cong-cu/than-so-hoc.astro
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+
+const url = new URL(Astro.request.url);
+const hasParams = url.searchParams.has('nam_sinh');
+
+const ngay = parseInt(url.searchParams.get('ngay') || '15');
+const thang = parseInt(url.searchParams.get('thang') || '8');
+const namSinh = parseInt(url.searchParams.get('nam_sinh') || '1995');
+const hoTen = url.searchParams.get('ho_ten') || '';
+
+// Tính Con Số Chủ Đạo (Life Path Number)
+function calculateLifePath(d: number, m: number, y: number) {
+  const sumDigits = (num: number) => num.toString().split('').reduce((a, b) => a + parseInt(b), 0);
+  let total = sumDigits(d) + sumDigits(m) + sumDigits(y);
+  while (total > 11 && total !== 22 && total !== 33) {
+    total = sumDigits(total);
+  }
+  return total;
+}
+
+let lifePathNum = 10;
+let aiPayload = null;
+
+if (hasParams) {
+  lifePathNum = calculateLifePath(ngay, thang, namSinh);
+
+  aiPayload = JSON.stringify({
+    type: 'than-so-hoc',
+    ngay, thang, namSinh, hoTen,
+    lifePathNum
+  });
+}
+---
+
+<Layout title="Tra Cứu Thần Số Học - Khám Phá Con Số Chủ Đạo">
+  <section class="py-12 max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-600 font-bold text-xs uppercase tracking-wider">
+        🔢 THẦN SỐ HỌC PITAGO
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mt-3">
+        Tra Cứu <span class="text-amber-600">Thần Số Học</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">
+        Xác định Con Số Chủ Đạo & Đường Đời theo trường phái Thần Số Học Pitago
+      </p>
+    </div>
+
+    <form action="/cong-cu/than-so-hoc" method="GET" class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl mb-10 max-w-xl mx-auto space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Họ và tên (Không bắt buộc)</label>
+        <input type="text" name="ho_ten" value={hoTen} placeholder="VD: Nguyễn Văn A..." class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white text-sm" />
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Ngày sinh</label>
+          <select name="ngay" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium text-sm">
+            {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
+              <option value={d} selected={d === ngay}>{d}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Tháng sinh</label>
+          <select name="thang" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium text-sm">
+            {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+              <option value={m} selected={m === thang}>Tháng {m}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Năm sinh</label>
+          <input type="number" name="nam_sinh" value={namSinh} min="1900" max="2030" required class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium text-sm" />
+        </div>
+      </div>
+
+      <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all cursor-pointer">
+        🔢 Xem Con Số Chủ Đạo
+      </button>
+    </form>
+
+    {hasParams && (
+      <div class="space-y-6">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 border border-gray-200 dark:border-gray-700 shadow-lg text-center">
+          <div class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Sinh ngày {ngay}/{thang}/{namSinh}</div>
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-amber-600 text-white font-black text-4xl shadow-xl mb-4">
+            {lifePathNum}
+          </div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">Con Số Chủ Đạo: Số {lifePathNum}</h2>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex items-center gap-3 border-b border-gray-200 dark:border-gray-700 pb-4 mb-6">
+            <span class="text-2xl">🧙‍♂️</span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Thầy Luận Giải Chi Tiết</h3>
+              <p class="text-xs text-gray-500">Phân tích Thần Số Học con số {lifePathNum}</p>
+            </div>
+          </div>
+
+          <div id="ai-loading" class="flex flex-col items-center justify-center py-8 text-center space-y-3">
+            <div class="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-bold text-amber-600 animate-pulse">Đang giải mã con số đường đời của bạn...</p>
+          </div>
+
+          <div id="ai-result" class="hidden text-gray-700 dark:text-gray-300 leading-relaxed text-sm"></div>
+        </div>
+      </div>
+    )}
+  </section>
+
+  {aiPayload && (
+    <script is:inline define:vars={{ aiPayload }}>
+      async function fetchAILuanGiai() {
+        const loadingEl = document.getElementById('ai-loading');
+        const resultEl = document.getElementById('ai-result');
+
+        try {
+          const response = await fetch('/api/luan-giai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: aiPayload
+          });
+
+          const data = await response.json();
+          if (data.result) {
+            loadingEl.classList.add('hidden');
+            resultEl.innerHTML = data.result;
+            resultEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          loadingEl.innerHTML = `<p class="text-red-500 text-xs">⚠️ Lỗi tải luận giải Thần số học.</p>`;
+        }
+      }
+
+      fetchAILuanGiai();
+    </script>
+  )}
+</Layout>

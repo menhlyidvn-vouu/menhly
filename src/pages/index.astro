@@ -1,25 +1,242 @@
 ---
 // src/pages/index.astro
 import Layout from '../layouts/Layout.astro';
-import ToolCards from '../components/ToolCards.astro'; // <--- Import component
+
+// 8 Công cụ nổi bật ở trang chủ
+const featuredTools = [
+  { name: 'Hợp tuổi', icon: '💞', desc: 'Xem độ hợp tuổi tình duyên & làm ăn', link: '/cong-cu/hop-tuoi' },
+  { name: 'Màu sắc', icon: '🎨', desc: 'Chọn màu sắc phong thủy hợp bản mệnh', link: '/cong-cu/mau-sac' },
+  { name: 'Hướng nhà', icon: '🧭', desc: 'Tra cứu Cung Bát Trạch chọn hướng nhà', link: '/cong-cu/huong-nha' },
+  { name: 'Cung mệnh', icon: '☯️', desc: 'Xác định Cung Phi, Niên Mệnh chuẩn xác', link: '/cong-cu/cung-menh' },
+  { name: 'Bát tự', icon: '📜', desc: 'Giải mã Tứ Trụ, Dụng Thần & Hỷ Thần', link: '/cong-cu/bat-tu' },
+  { name: 'Ngày tốt', icon: '📅', desc: 'Xem ngày lành tháng tốt Hoàng Đạo', link: '/cong-cu/ngay-tot' },
+  { name: 'Số điện thoại', icon: '📱', desc: 'Bói sim phong thủy, nút sim cát hung', link: '/cong-cu/so-dien-thoai' },
+  { name: 'Biển số', icon: '🚗', desc: 'Tra cứu ý nghĩa phong thủy biển số xe', link: '/cong-cu/bien-so' },
+];
+
+// Danh sách 15 công cụ cho Footer
+const allTools = [
+  'Hợp tuổi', 'Bát tự', 'Cung Phi', 'Ngũ Hành', 'Thần Số Học',
+  'Ngày tốt', 'Hướng nhà', 'Màu sắc', 'Số điện thoại', 'Biển số',
+  'Tên con', 'Tên doanh nghiệp', 'Ngày khai trương', 'Ngày cưới', 'Ngày động thổ'
+];
+
+// Danh sách 17 chủ đề Kiến thức cho Footer
+const knowledgeTopics = [
+  'Âm Dương', 'Ngũ Hành', 'Thiên Can', 'Địa Chi', 'Lục Thập Hoa Giáp',
+  'Bát Quái', 'Kinh Dịch', 'Bát Trạch', 'Huyền Không', 'Phi Tinh',
+  'Tam Hợp', 'Lục Hợp', 'Lục Xung', 'Tam Tai', 'Kim Lâu', 'Hoang Ốc', 'Thái Tuế'
+];
 ---
 
-<Layout title="Mệnh Lý - Khám phá Mệnh lý & Phong thủy">
-	
-    {/* Phần Hero (giữ nguyên) */}
-	<section class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
-		<h1 class="text-4xl md:text-6xl font-extrabold mb-6">
-			Khám phá <span class="text-primary-600 dark:text-primary-400">Mệnh lý & Phong thủy</span>
-		</h1>
-		<p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl">
-			Hệ thống luận giải chuyên sâu dựa trên Bát Tự, Ngũ Hành và Kinh Dịch, giúp bạn thấu hiểu bản mệnh và định hướng tương lai.
-		</p>
-		<a href="/cong-cu" class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg transition-colors text-lg shadow-lg">
-			Tra cứu ngay
-		</a>
-	</section>
+<Layout title="Mệnh Lý .vn - Hệ Thống Phân Tích Mệnh Lý & Phong Thủy AI">
+  
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-amber-950/20 via-transparent to-transparent">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl animate-pulse-glow pointer-events-none"></div>
 
-    {/* Phần Các Công Cụ */}
-    <ToolCards />
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Cột trái: Nội dung Hero & Form Tra Cứu Đầy Đủ -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-wider mb-6">
+            🤖 AI Hỗ Trợ Phân Tích Mệnh Lý
+          </span>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight">
+            Khám Phá <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent">Mệnh Lý</span>
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Nhập ngày giờ sinh để lập lá số Tứ Trụ, tính Can Chi, Cung Phi, Bát Tự và đưa ra lời khuyên cải vận chính xác.
+          </p>
+
+          <!-- FORM TRA CỨU BÁT TỰ TỨ TRỤ 5 TRƯỜNG -->
+          <form action="/tra-cuu" method="GET" class="mt-8 bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl max-w-xl mx-auto lg:mx-0">
+            <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 text-left flex items-center gap-2">
+              <span>🔮</span> Nhập thông tin sinh để Lập Lá Số Bát Tự
+            </h3>
+
+            <div class="grid grid-cols-3 gap-3 mb-3">
+              <!-- Ngày sinh -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 text-left">Ngày</label>
+                <select name="ngay" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-amber-500">
+                  {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+                    <option value={d}>{d}</option>
+                  ))}
+                </select>
+              </div>
+
+              <!-- Tháng sinh -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 text-left">Tháng</label>
+                <select name="thang" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-amber-500">
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+                    <option value={m}>Tháng {m}</option>
+                  ))}
+                </select>
+              </div>
+
+              <!-- Năm sinh -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 text-left">Năm</label>
+                <input 
+                  type="number" 
+                  name="nam_sinh"
+                  defaultValue="1995"
+                  min="1930" 
+                  max="2030"
+                  required
+                  class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <!-- Giờ sinh -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 text-left">Giờ sinh</label>
+                <select name="gio" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-amber-500">
+                  <option value="Tý">Tý (23h - 01h)</option>
+                  <option value="Sửu">Sửu (01h - 03h)</option>
+                  <option value="Dần">Dần (03h - 05h)</option>
+                  <option value="Mão">Mão (05h - 07h)</option>
+                  <option value="Thìn">Thìn (07h - 09h)</option>
+                  <option value="Tỵ">Tỵ (09h - 11h)</option>
+                  <option value="Ngọ" selected>Ngọ (11h - 13h)</option>
+                  <option value="Mùi">Mùi (13h - 15h)</option>
+                  <option value="Thân">Thân (15h - 17h)</option>
+                  <option value="Dậu">Dậu (17h - 19h)</option>
+                  <option value="Tuất">Tuất (19h - 21h)</option>
+                  <option value="Hợi">Hợi (21h - 23h)</option>
+                </select>
+              </div>
+
+              <!-- Giới tính -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 text-left">Giới tính</label>
+                <select name="gioi_tinh" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-amber-500">
+                  <option value="nam">Nam giới</option>
+                  <option value="nu">Nữ giới</option>
+                </select>
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              class="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all active:scale-98 cursor-pointer"
+            >
+              🚀 Lập Lá Số & Phân Tích Bát Tự
+            </button>
+          </form>
+        </div>
+
+        <!-- Cột phải: Khung ảnh Banner hình tròn xoay mượt -->
+        <div class="lg:col-span-5 flex justify-center relative">
+          <div class="relative w-80 h-80 sm:w-96 sm:h-96 flex items-center justify-center">
+            <div class="w-full h-full rounded-full overflow-hidden border-4 border-amber-500/40 shadow-2xl relative group">
+              <img 
+                src="/images/banner.png?v=2" 
+                alt="Mệnh Lý Bát Tự" 
+                class="w-full h-full object-cover animate-[spin_30s_linear_infinite]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-6 left-0 right-0 text-center text-white font-bold text-base tracking-wide pointer-events-none">
+               
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CÔNG CỤ NỔI BẬT (8 Công cụ) -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-black text-gray-900 dark:text-white">
+        Công Cụ <span class="text-amber-600 dark:text-amber-500">Nổi Bật</span>
+      </h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">Trọn bộ công cụ tra cứu mệnh lý và phong thủy ứng dụng</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {featuredTools.map((tool) => (
+        <a 
+          href={tool.link} 
+          class="group bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <div class="text-3xl mb-3 p-3 bg-amber-50 dark:bg-gray-900 rounded-xl inline-block border border-amber-200/50 dark:border-gray-700">
+              {tool.icon}
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-amber-600 transition-colors mb-2">
+              {tool.name}
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              {tool.desc}
+            </p>
+          </div>
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:translate-x-1 inline-block transition-transform">
+            Khám phá ngay →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- FOOTER CHUẨN SITEMAP -->
+  <footer class="bg-gray-900 text-gray-300 pt-16 pb-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+        
+        <!-- Cột 1: Thông tin thương hiệu -->
+        <div class="md:col-span-4">
+          <div class="text-2xl font-black text-white mb-4">
+            Mệnh Lý <span class="text-amber-500">.vn</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-6">
+            Hệ thống tra cứu Bát Tự, Tứ Trụ, Phong Thủy ứng dụng và Luận Giải Mệnh Lý tích hợp thuật toán AI hiện đại.
+          </p>
+        </div>
+
+        <!-- Cột 2: 15 Công cụ -->
+        <div class="md:col-span-4">
+          <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider border-b border-gray-800 pb-2">
+            Công Cụ Tra Cứu (15)
+          </h4>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            {allTools.map((t) => (
+              <a href="#" class="hover:text-amber-400 transition-colors py-1">
+                • {t}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Cột 3: 17 Hệ thống kiến thức -->
+        <div class="md:col-span-4">
+          <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider border-b border-gray-800 pb-2">
+            Hệ Thống Kiến Thức (17)
+          </h4>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            {knowledgeTopics.map((k) => (
+              <a href="#" class="hover:text-amber-400 transition-colors py-1">
+                • {k}
+              </a>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+        © 2026 Mệnh Lý .vn. Tất cả quyền được bảo lưu.
+      </div>
+    </div>
+  </footer>
 
 </Layout>

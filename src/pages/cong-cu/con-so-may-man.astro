@@ -1,0 +1,214 @@
+---
+// src/pages/cong-cu/con-so-may-man.astro
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { getTruNam, getNapAm, getCungPhi } from '../../lib/menhly';
+
+const url = new URL(Astro.request.url);
+const hasParams = url.searchParams.has('nam_sinh');
+
+const ngay = parseInt(url.searchParams.get('ngay') || '15');
+const thang = parseInt(url.searchParams.get('thang') || '8');
+const namSinh = parseInt(url.searchParams.get('nam_sinh') || '1995');
+const gioiTinh = url.searchParams.get('gioi_tinh') || 'nam';
+
+const isMale = gioiTinh === 'nam';
+
+let truNam, napAm, cungPhi, luckyInfo: any = null, aiPayload = null;
+
+if (hasParams) {
+  truNam = getTruNam(namSinh);
+  napAm = getNapAm(truNam.can, truNam.chi);
+  cungPhi = getCungPhi(namSinh, isMale);
+
+  // Bảng tra cứu con số may mắn theo Ngũ Hành Nạp Âm
+  const numberMap: Record<string, { mainNums: number[]; tuongSinh: string; banMenh: string; ky: string }> = {
+    'Kim': { mainNums: [6, 7, 2, 8], tuongSinh: '2, 5, 8 (Thổ sinh Kim)', banMenh: '6, 7 (Hành Kim)', ky: '9 (Hỏa), 3, 4 (Mộc)' },
+    'Mộc': { mainNums: [3, 4, 0, 1], tuongSinh: '0, 1 (Thủy sinh Mộc)', banMenh: '3, 4 (Hành Mộc)', ky: '6, 7 (Kim), 2, 5, 8 (Thổ)' },
+    'Thủy': { mainNums: [0, 1, 6, 7], tuongSinh: '6, 7 (Kim sinh Thủy)', banMenh: '0, 1 (Hành Thủy)', ky: '2, 5, 8 (Thổ), 9 (Hỏa)' },
+    'Hỏa': { mainNums: [9, 3, 4, 8], tuongSinh: '3, 4 (Mộc sinh Hỏa)', banMenh: '9 (Hành Hỏa)', ky: '0, 1 (Thủy), 6, 7 (Kim)' },
+    'Thổ': { mainNums: [2, 5, 8, 9], tuongSinh: '9 (Hỏa sinh Thổ)', banMenh: '2, 5, 8 (Hành Thổ)', ky: '3, 4 (Mộc), 0, 1 (Thủy)' },
+  };
+
+  luckyInfo = numberMap[napAm] || numberMap['Kim'];
+
+  aiPayload = JSON.stringify({
+    type: 'con-so-may-man',
+    ngay, thang, namSinh, gioiTinh,
+    napAm,
+    cungPhi: `${cungPhi.name} (${cungPhi.group})`,
+    mainNums: luckyInfo.mainNums.join(', '),
+    tuongSinh: luckyInfo.tuongSinh,
+    banMenh: luckyInfo.banMenh,
+    ky: luckyInfo.ky
+  });
+}
+---
+
+<Layout title="Xem Con Số May Mắn Phong Thủy - Tra Cứu Số Hợp Mệnh">
+  <section class="py-12 max-w-4xl mx-auto px-4">
+    
+    <!-- TIÊU ĐỀ TRANG -->
+    <div class="text-center mb-10">
+      <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-600 font-bold text-xs uppercase tracking-wider">
+        🎯 PHONG THỦY CÁC CON SỐ
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mt-3">
+        Tra Cứu <span class="text-amber-600">Con Số May Mắn</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">
+        Xác định con số Tương Sinh - Bản Mệnh trợ vận Tài Lộc, Công Danh & Bình An
+      </p>
+    </div>
+
+    <!-- FORM NHẬP THÔNG TIN -->
+    <form action="/cong-cu/con-so-may-man" method="GET" class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl mb-10 max-w-xl mx-auto">
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Ngày sinh</label>
+          <select name="ngay" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500">
+            {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
+              <option value={d} selected={d === ngay}>{d}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Tháng sinh</label>
+          <select name="thang" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500">
+            {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+              <option value={m} selected={m === thang}>Tháng {m}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Năm sinh</label>
+          <input 
+            type="number" 
+            name="nam_sinh" 
+            value={namSinh} 
+            min="1900" 
+            max="2030" 
+            required 
+            class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-6 pt-2 border-t border-gray-100 dark:border-gray-700">
+        <span class="text-sm font-bold text-gray-700 dark:text-gray-300">Giới tính:</span>
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="gioi_tinh" value="nam" checked={isMale} class="text-amber-600 focus:ring-amber-500 w-4 h-4" />
+            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Nam</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="gioi_tinh" value="nu" checked={!isMale} class="text-amber-600 focus:ring-amber-500 w-4 h-4" />
+            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Nữ</span>
+          </label>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all text-base cursor-pointer"
+      >
+        🔮 Xem Con Số May Mắn
+      </button>
+    </form>
+
+    <!-- HIỂN THỊ KẾT QUẢ PHÂN TÍCH -->
+    {hasParams && luckyInfo && (
+      <div class="space-y-6">
+        
+        <!-- BẢNG CÁC CON SỐ CHÍNH -->
+        <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 border border-gray-200 dark:border-gray-700 shadow-lg text-center">
+          <div class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Mệnh {napAm} • Cung {cungPhi.name}</div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Các Con Số May Mắn Hợp Mệnh Nhất</h2>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
+            {luckyInfo.mainNums.map((num: number) => (
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white font-black text-3xl sm:text-4xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-all">
+                {num}
+              </div>
+            ))}
+          </div>
+
+          <p class="text-sm text-gray-600 dark:text-gray-400">
+            Dùng các số này làm <strong>số đuôi điện thoại, tài khoản ngân hàng, chọn tầng nhà, số may mắn</strong>.
+          </p>
+        </div>
+
+        <!-- CHI TIẾT NGŨ HÀNH CON SỐ -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-emerald-50 dark:bg-gray-800 p-5 rounded-2xl border border-emerald-200 dark:border-gray-700 text-center">
+            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase mb-1">Số Tương Sinh</div>
+            <div class="text-lg font-black text-emerald-700 dark:text-emerald-300">{luckyInfo.tuongSinh}</div>
+            <p class="text-xs text-gray-500 mt-1">Kích hoạt vượng khí & tài lộc</p>
+          </div>
+
+          <div class="bg-amber-50 dark:bg-gray-800 p-5 rounded-2xl border border-amber-200 dark:border-gray-700 text-center">
+            <div class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase mb-1">Số Bản Mệnh</div>
+            <div class="text-lg font-black text-amber-700 dark:text-amber-300">{luckyInfo.banMenh}</div>
+            <p class="text-xs text-gray-500 mt-1">Gia tăng sự ổn định, bình an</p>
+          </div>
+
+          <div class="bg-red-50 dark:bg-gray-800 p-5 rounded-2xl border border-red-200 dark:border-gray-700 text-center">
+            <div class="text-xs font-bold text-red-600 dark:text-red-400 uppercase mb-1">Con Số Kỵ (Nên Hạn Chế)</div>
+            <div class="text-lg font-black text-red-700 dark:text-red-300">{luckyInfo.ky}</div>
+            <p class="text-xs text-gray-500 mt-1">Hạn chế chọn làm số chủ đạo</p>
+          </div>
+        </div>
+
+        <!-- KHỐI THẦY LUẬN GIẢI CHI TIẾT -->
+        <div class="bg-white dark:bg-gray-800 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex items-center gap-3 border-b border-gray-200 dark:border-gray-700 pb-4 mb-6">
+            <span class="text-2xl">🧙‍♂️</span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">Thầy Luận Giải Chi Tiết</h3>
+              <p class="text-xs text-gray-500">Phân tích chuyên sâu</p>
+            </div>
+          </div>
+
+          <div id="ai-loading" class="flex flex-col items-center justify-center py-8 text-center space-y-3">
+            <div class="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-bold text-amber-600 animate-pulse">Đang phân tích ý nghĩa các con số may mắn...</p>
+          </div>
+
+          <div id="ai-result" class="hidden text-gray-700 dark:text-gray-300 leading-relaxed text-sm"></div>
+        </div>
+
+      </div>
+    )}
+  </section>
+
+  {aiPayload && (
+    <script is:inline define:vars={{ aiPayload }}>
+      async function fetchAILuanGiai() {
+        const loadingEl = document.getElementById('ai-loading');
+        const resultEl = document.getElementById('ai-result');
+
+        try {
+          const response = await fetch('/api/luan-giai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: aiPayload
+          });
+
+          const data = await response.json();
+          if (data.result) {
+            loadingEl.classList.add('hidden');
+            resultEl.innerHTML = data.result;
+            resultEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          loadingEl.innerHTML = `<p class="text-red-500 text-xs font-bold">⚠️ Lỗi tải bài luận giải.</p>`;
+        }
+      }
+
+      fetchAILuanGiai();
+    </script>
+  )}
+</Layout>
