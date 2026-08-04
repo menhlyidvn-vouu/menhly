@@ -1,0 +1,112 @@
+---
+// src/components/live/LiveHeader.astro
+---
+
+<header class="header-container">
+  <div class="live-badge">
+    <span class="dot"></span> LIVE
+  </div>
+
+  <div class="brand-row">
+    <div class="logo-circle">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1 0-16 4 4 0 0 1 0 8 4 4 0 0 0 0 8zm0-11a1 1 0 1 0-1-1 1 1 0 0 0 1 1zm0 8a1 1 0 1 0-1-1 1 1 0 0 0 1 1z"/>
+      </svg>
+    </div>
+    <div class="title-box">
+      <div class="title-white">MỆNH LÝ</div>
+      <div class="title-gold">PHONG THỦY VÔ ƯU</div>
+    </div>
+  </div>
+
+  <div class="sub-line">
+    <span class="line"></span>
+    <span class="sub-text">LUẬN GIẢI TÌNH DUYÊN TRỰC TIẾP</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<style>
+  .header-container {
+    position: relative;
+    text-align: center;
+    padding-top: 2px;
+    padding-bottom: 4px;
+  }
+  .live-badge {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    background: #DC2626;
+    color: #FFF;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: #FFF;
+    border-radius: 50%;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .logo-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #FFB800;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.4);
+    flex-shrink: 0;
+  }
+  .logo-circle svg {
+    width: 28px;
+    height: 28px;
+    color: #FFB800;
+  }
+  .title-box {
+    text-align: left;
+    line-height: 1.1;
+  }
+  .title-white {
+    font-size: 18px;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+  .title-gold {
+    font-size: 20px;
+    font-weight: 900;
+    color: #FF9900;
+    text-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+  }
+  .sub-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .line {
+    height: 1px;
+    width: 30px;
+    background: linear-gradient(90deg, transparent, #FFB800);
+  }
+  .sub-text {
+    font-size: 9px;
+    font-weight: 800;
+    color: #FFE699;
+    letter-spacing: 1px;
+  }
+</style>

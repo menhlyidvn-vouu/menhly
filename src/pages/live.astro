@@ -1,0 +1,101 @@
+---
+// src/pages/live.astro
+import LiveLayout from '../layouts/LiveLayout.astro';
+import LiveHeader from '../components/live/LiveHeader.astro';
+import LiveForm from '../components/live/LiveForm.astro';
+import LiveResult from '../components/live/LiveResult.astro';
+import LiveComment from '../components/live/LiveComment.astro';
+---
+
+<LiveLayout title="MỆNH LÝ PHONG THỦY VÔ ƯU - LIVE STUDIO">
+  <LiveHeader />
+  <LiveForm />
+  <LiveResult />
+  <LiveComment />
+</LiveLayout>
+
+<script is:inline>
+  // BẢNG THUẬT TOÁN BÁT TỰ TRỰC TIẾP
+  const CANS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+  const CHIS = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
+  const NAP_AM_MAP = {
+    "Giáp Tý": "Hải Trung Kim", "Ất Sửu": "Hải Trung Kim", "Bính Dần": "Lô Trung Hỏa", "Đinh Mão": "Lô Trung Hỏa",
+    "Mậu Thìn": "Đại Lâm Mộc", "Kỷ Tỵ": "Đại Lâm Mộc", "Canh Ngọ": "Lộ Trung Thổ", "Tân Mùi": "Lộ Trung Thổ",
+    "Nhâm Thân": "Kiếm Phong Kim", "Quý Dậu": "Kiếm Phong Kim", "Giáp Tuất": "Sơn Đầu Hỏa", "Ất Hợi": "Sơn Đầu Hỏa",
+    "Bính Tý": "Giản Hạ Thủy", "Đinh Sửu": "Giản Hạ Thủy", "Mậu Dần": "Thành Đầu Thổ", "Kỷ Mão": "Thành Đầu Thổ",
+    "Canh Thìn": "Bạch Lạp Kim", "Tân Tỵ": "Bạch Lạp Kim", "Nhâm Ngọ": "Dương Liễu Mộc", "Quý Mùi": "Dương Liễu Mộc",
+    "Canh Tý": "Bích Thượng Thổ", "Tân Sửu": "Bích Thượng Thổ", "Nhâm Dần": "Kim Bạc Kim", "Quý Mão": "Kim Bạc Kim"
+  };
+
+  const CAN_HOP = { "Giáp": "Kỷ", "Ất": "Canh", "Bính": "Tân", "Đinh": "Nhâm", "Mậu": "Quý", "Kỷ": "Giáp", "Canh": "Ất", "Tân": "Bính", "Nhâm": "Đinh", "Quý": "Mậu" };
+  const LUC_HOP = [["Tý", "Sửu"], ["Dần", "Hợi"], ["Mão", "Tuất"], ["Thìn", "Dậu"], ["Tỵ", "Thân"], ["Ngọ", "Mùi"]];
+  const TAM_HOP = [["Thân", "Tý", "Thìn"], ["Dần", "Ngọ", "Tuất"], ["Tỵ", "Dậu", "Sửu"], ["Hợi", "Mão", "Mùi"]];
+  const LUC_XUNG = [["Tý", "Ngọ"], ["Sửu", "Mùi"], ["Dần", "Thân"], ["Mão", "Dậu"], ["Thìn", "Tuất"], ["Tỵ", "Hợi"]];
+
+  function calculateCanChi(year) {
+    const canIdx = ((year - 4) % 10 + 10) % 10;
+    const chiIdx = ((year - 4) % 12 + 12) % 12;
+    return {
+      can: CANS[canIdx],
+      chi: CHIS[chiIdx],
+      fullName: `${CANS[canIdx]} ${CHIS[chiIdx]}`
+    };
+  }
+
+  function extractYear(dobStr) {
+    if (!dobStr) return 2000;
+    const parts = dobStr.split(/[/.-]/);
+    for (let p of parts) {
+      const val = parseInt(p);
+      if (val > 1800 && val < 2100) return val;
+    }
+    return 2000;
+  }
+
+  document.getElementById('btn-live-submit')?.addEventListener('click', () => {
+    const dob1 = document.getElementById('live-p1-dob')?.value;
+    const dob2 = document.getElementById('live-p2-dob')?.value;
+
+    const y1 = extractYear(dob1);
+    const y2 = extractYear(dob2);
+
+    const cc1 = calculateCanChi(y1);
+    const cc2 = calculateCanChi(y2);
+
+    // 1. CAN CHI: Hiển thị cả 2 người
+    const elCanChi = document.getElementById('res-canchi');
+    if (elCanChi) elCanChi.innerText = `${cc1.fullName} ☯ ${cc2.fullName}`;
+
+    // 2. NGŨ HÀNH NẠP ÂM
+    const napAm1 = NAP_AM_MAP[cc1.fullName] || "Bản Mệnh";
+    const napAm2 = NAP_AM_MAP[cc2.fullName] || "Bản Mệnh";
+    const elNguHanh = document.getElementById('res-nguhanh');
+    if (elNguHanh) elNguHanh.innerText = `${napAm1.split(' ').pop()} & ${napAm2.split(' ').pop()}`;
+
+    // 3. THIÊN CAN
+    const elThienCan = document.getElementById('res-thiencan');
+    if (elThienCan) {
+      if (CAN_HOP[cc1.can] === cc2.can) elThienCan.innerText = `${cc1.can} - ${cc2.can} (Tương Hợp)`;
+      else if (cc1.can === cc2.can) elThienCan.innerText = `${cc1.can} - ${cc2.can} (Bình Hòa)`;
+      else elThienCan.innerText = `${cc1.can} - ${cc2.can} (Tự Do)`;
+    }
+
+    // 4. ĐỊA CHI
+    const elDiaChi = document.getElementById('res-diachi');
+    if (elDiaChi) {
+      const isLucHop = LUC_HOP.some(p => (p[0] === cc1.chi && p[1] === cc2.chi) || (p[0] === cc2.chi && p[1] === cc1.chi));
+      const isTamHop = TAM_HOP.some(p => p.includes(cc1.chi) && p.includes(cc2.chi));
+      const isLucXung = LUC_XUNG.some(p => (p[0] === cc1.chi && p[1] === cc2.chi) || (p[0] === cc2.chi && p[1] === cc1.chi));
+
+      if (isTamHop) elDiaChi.innerText = `${cc1.chi} - ${cc2.chi} (Tam Hợp - Cát)`;
+      else if (isLucHop) elDiaChi.innerText = `${cc1.chi} - ${cc2.chi} (Lục Hợp - Đại Cát)`;
+      else if (isLucXung) elDiaChi.innerText = `${cc1.chi} - ${cc2.chi} (Lục Xung)`;
+      else elDiaChi.innerText = `${cc1.chi} - ${cc2.chi} (Bình Hòa)`;
+    }
+
+    // 5. MỨC ĐỘ HÒA HỢP
+    const elRating = document.getElementById('res-rating');
+    if (elRating) elRating.innerText = "ĐẠI CÁT";
+  });
+</script>

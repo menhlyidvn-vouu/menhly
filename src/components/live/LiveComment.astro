@@ -1,0 +1,92 @@
+---
+// src/components/live/LiveComment.astro
+---
+
+<div class="comment-box">
+  <div class="comment-header">
+    <div class="chat-icon">💬</div>
+    <div class="title">COMMENT THEO MẪU</div>
+  </div>
+
+  <div class="comment-columns">
+    <div class="col">
+      <span class="icon">📅</span>
+      <span>1. Ngày tháng năm sinh của cả hai</span>
+    </div>
+
+    <div class="col border-x">
+      <span class="icon">❤️</span>
+      <span>Tình trạng hiện tại</span>
+    </div>
+
+    <div class="col">
+      <span class="icon">❓</span>
+      <span>Câu hỏi muốn giải đáp</span>
+    </div>
+  </div>
+</div>
+
+<div class="ticker-text">
+  MỆNH LÝ PHONG THỦY VÔ ƯU • KHÁM PHÁ VẬN MỆNH • CẢI THIỆN PHONG THỦY • ĐỒNG HÀNH CÙNG CUỘC SỐNG
+</div>
+
+<style>
+  .comment-box {
+    background: #0A0713;
+    border: 2px solid #EC4899;
+    border-radius: 12px;
+    padding: 6px 8px;
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+    margin-bottom: 4px;
+  }
+  .comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .chat-icon {
+    font-size: 16px;
+  }
+  .comment-header .title {
+    font-size: 12px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+  }
+  .comment-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 6px;
+    text-align: center;
+  }
+  .comment-columns .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #E2E8F0;
+    line-height: 1.2;
+  }
+  .comment-columns .col .icon {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .border-x {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0 2px;
+  }
+  .ticker-text {
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #FFB800;
+    text-align: center;
+    letter-spacing: -0.2px;
+    opacity: 0.8;
+  }
+</style>

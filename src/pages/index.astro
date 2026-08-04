@@ -4,40 +4,58 @@ import Layout from '../layouts/Layout.astro';
 
 // 8 Công cụ nổi bật ở trang chủ
 const featuredTools = [
-  { name: 'Hợp tuổi', icon: '💞', desc: 'Xem độ hợp tuổi tình duyên & làm ăn', link: '/cong-cu/hop-tuoi' },
-  { name: 'Màu sắc', icon: '🎨', desc: 'Chọn màu sắc phong thủy hợp bản mệnh', link: '/cong-cu/mau-sac' },
-  { name: 'Hướng nhà', icon: '🧭', desc: 'Tra cứu Cung Bát Trạch chọn hướng nhà', link: '/cong-cu/huong-nha' },
-  { name: 'Cung mệnh', icon: '☯️', desc: 'Xác định Cung Phi, Niên Mệnh chuẩn xác', link: '/cong-cu/cung-menh' },
-  { name: 'Bát tự', icon: '📜', desc: 'Giải mã Tứ Trụ, Dụng Thần & Hỷ Thần', link: '/cong-cu/bat-tu' },
-  { name: 'Ngày tốt', icon: '📅', desc: 'Xem ngày lành tháng tốt Hoàng Đạo', link: '/cong-cu/ngay-tot' },
-  { name: 'Số điện thoại', icon: '📱', desc: 'Bói sim phong thủy, nút sim cát hung', link: '/cong-cu/so-dien-thoai' },
-  { name: 'Biển số', icon: '🚗', desc: 'Tra cứu ý nghĩa phong thủy biển số xe', link: '/cong-cu/bien-so' },
+  { name: 'Xem Hợp Tuổi', icon: '💞', desc: 'Đánh giá độ tương hợp hôn nhân, tình duyên & đối tác làm ăn', link: '/cong-cu/hop-tuoi', badge: 'Hot' },
+  { name: 'Lập Bát Tự Tứ Trụ', icon: '📜', desc: 'Giải mã Dụng Thần, Hỷ Thần, Can Chi & Ngũ Hành bản mệnh', link: '/cong-cu/bat-tu', badge: 'AI' },
+  { name: 'Cung Mệnh Bát Trạch', icon: '☯️', desc: 'Xác định Cung Phi, Niên Mệnh chuẩn xác theo năm sinh', link: '/cong-cu/cung-menh', badge: 'Hot' },
+  { name: 'Hướng Nhà Phong Thủy', icon: '🧭', desc: 'Tra cứu hướng nhà, bàn thờ, hướng bếp theo Cung Mệnh', link: '/cong-cu/huong-nha', badge: '' },
+  { name: 'Màu Sắc Hợp Mệnh', icon: '🎨', desc: 'Chọn màu sắc trang phục, xe cộ, nội thất tương sinh', link: '/cong-cu/mau-sac', badge: '' },
+  { name: 'Xem Ngày Tốt Lành', icon: '📅', desc: 'Chọn ngày Hoàng Đạo cưới hỏi, khai trương, động thổ', link: '/cong-cu/ngay-tot', badge: '' },
+  { name: 'Bói Sim Phong Thủy', icon: '📱', desc: 'Chấm điểm số điện thoại cát hung, giải mã nút sim', link: '/cong-cu/so-dien-thoai', badge: '' },
+  { name: 'Ý Nghĩa Biển Số Xe', icon: '🚗', desc: 'Tra cứu phong thủy biển số xe máy, ô tô hợp bản mệnh', link: '/cong-cu/bien-so', badge: '' },
 ];
 
-// Danh sách 15 công cụ cho Footer
+// Danh sách 15 công cụ tra cứu cho Footer
 const allTools = [
-  'Hợp tuổi', 'Bát tự', 'Cung Phi', 'Ngũ Hành', 'Thần Số Học',
-  'Ngày tốt', 'Hướng nhà', 'Màu sắc', 'Số điện thoại', 'Biển số',
-  'Tên con', 'Tên doanh nghiệp', 'Ngày khai trương', 'Ngày cưới', 'Ngày động thổ'
+  'Hợp tuổi hôn nhân', 'Tứ Trụ Bát Tự', 'Cung Phi Bát Trạch', 'Ngũ Hành Nạp Âm', 'Thần Số Học',
+  'Xem ngày tốt', 'Hướng nhà hợp mệnh', 'Màu sắc phong thủy', 'Sim số phong thủy', 'Biển số xe đẹp',
+  'Đặt tên cho con', 'Tên doanh nghiệp', 'Ngày khai trương', 'Ngày cưới hỏi', 'Ngày động thổ'
 ];
 
-// Danh sách 17 chủ đề Kiến thức cho Footer
+// Danh sách 17 chủ đề Kiến thức Phong Thủy
 const knowledgeTopics = [
-  'Âm Dương', 'Ngũ Hành', 'Thiên Can', 'Địa Chi', 'Lục Thập Hoa Giáp',
-  'Bát Quái', 'Kinh Dịch', 'Bát Trạch', 'Huyền Không', 'Phi Tinh',
-  'Tam Hợp', 'Lục Hợp', 'Lục Xung', 'Tam Tai', 'Kim Lâu', 'Hoang Ốc', 'Thái Tuế'
+  'Âm Dương Ngũ Hành', 'Thiên Can Địa Chi', 'Lục Thập Hoa Giáp', 'Bát Quái Ký Hiệu', 'Kinh Dịch Luận Giải',
+  'Bát Trạch Phong Thủy', 'Huyền Không Phi Tinh', 'Tam Hợp Lục Hợp', 'Tứ Hành Xung', 'Hạn Tam Tai',
+  'Kim Lâu Hoang Ốc', 'Thái Tuế Chi Vi', 'Mệnh Nạp Âm', 'Dụng Thần Bát Tự', 'Cải Vận Phong Thủy',
+  'Phong Thủy Phòng Khách', 'Phong Thủy Ban Thờ'
 ];
 ---
 
-<Layout title="Mệnh Lý .vn - Hệ Thống Phân Tích Mệnh Lý & Phong Thủy AI">
+<Layout title="Mệnh Lý .vn - Hệ Thống Luận Giải Bát Tự, Tứ Trụ & Phong Thủy AI">
   
+  <!-- SCHEMA STRUCTURAL DATA CHO SEO GOOGLE -->
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Mệnh Lý .vn",
+      "url": "https://menhly.id.vn",
+      "description": "Hệ thống tra cứu Bát Tự, Tứ Trụ, Phong Thủy ứng dụng và Luận Giải Mệnh Lý tích hợp thuật toán AI.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://menhly.id.vn/tra-cuu?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+
   <!-- HERO SECTION -->
-  <section class="relative overflow-hidden pt-8 pb-16 lg:pb-24 bg-gradient-to-b from-amber-950/20 via-transparent to-transparent">
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl animate-pulse-glow pointer-events-none"></div>
+  <section class="relative overflow-hidden pt-6 pb-16 lg:pb-20 bg-gradient-to-b from-amber-950/20 via-transparent to-transparent">
+    <!-- Hiệu ứng vệt sáng Aura -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/15 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <!-- 🖼️ KHUNG ẢNH TO TỈ LỆ 21:9 Ở TRÊN CÙNG -->
+      <!-- 🖼️ 1. KHUNG BANNER TO ULTRA-WIDE 21:9 Ở TRÊN CÙNG -->
       <div class="mb-10 w-full">
         <div class="relative w-full aspect-[21/9] rounded-3xl overflow-hidden shadow-2xl border border-amber-500/30 group bg-gray-900">
           <img 
@@ -46,43 +64,50 @@ const knowledgeTopics = [
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop';"
           />
-          <!-- Lớp phủ bóng tối phía dưới ảnh tạo độ sâu -->
           <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-black/20 pointer-events-none"></div>
+          
+          <!-- Nút chuyển tới TikTok Live Mode nhỏ ở góc Banner -->
+          <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6">
+            <a href="/live" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-red-600/90 hover:bg-red-600 text-white font-bold text-xs shadow-lg backdrop-blur-md border border-white/20 transition-all">
+              <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+              🎥 Mở TikTok LIVE Mode (9:16)
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- GRID NỘI DUNG CHÍNH -->
+      <!-- 2. GRID NỘI DUNG CHÍNH (THÔNG TIN & FORM TRA CỨU) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        <!-- Cột trái (7 cột): Thông tin & Form tra cứu -->
+        <!-- Cột trái (7 cột): Tiêu đề, Avatar & Form -->
         <div class="lg:col-span-7 text-center lg:text-left">
           
-          <!-- BADGE THẦY PHONG THỦY VÔ ƯU CÓ AVATAR -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shadow-sm mb-6">
+          <!-- BADGE AVATAR THẦY VÔ ƯU -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shadow-sm mb-6">
             <img 
               src="/avatar-vo-uu.jpg" 
               alt="Thầy Phong Thủy Vô Ưu" 
               class="w-6 h-6 rounded-full object-cover border border-amber-500/50 shadow-xs"
               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80';"
             />
-            <span class="text-xs font-bold uppercase tracking-wider">
+            <span class="text-xs font-extrabold uppercase tracking-wider">
               Thầy Phong Thủy Vô Ưu Hỗ Trợ Phân Tích Mệnh Lý
             </span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-tight">
-            Khám Phá <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent">Mệnh Lý</span>
+            Khám Phá <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent">Mệnh Lý</span> & Cải Vận
           </h1>
 
           <p class="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Nhập ngày giờ sinh để lập lá số Tứ Trụ, tính Can Chi, Cung Phi, Bát Tự và đưa ra lời khuyên cải vận chính xác.
+            Nhập ngày giờ sinh để lập lá số Tứ Trụ, tính Can Chi, Cung Phi, Bát Tự và nhận lời khuyên cải vận chính xác từ thuật toán AI.
           </p>
 
-          <!-- FORM TRA CỨU BÁT TỰ TỨ TRỤ 5 TRƯỜNG -->
-          <form action="/tra-cuu" method="GET" class="mt-8 bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl max-w-xl mx-auto lg:mx-0">
-            <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 text-left flex items-center gap-2">
-              <span>🔮</span> Nhập thông tin sinh để Lập Lá Số Bát Tự
-            </h3>
+          <!-- FORM TRA CỨU BÁT TỰ BẰNG 5 TRƯỜNG -->
+          <form action="/tra-cuu" method="GET" class="mt-8 bg-white dark:bg-gray-800 p-6 sm:p-7 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xl max-w-xl mx-auto lg:mx-0">
+            <h2 class="text-base font-bold text-gray-900 dark:text-white mb-4 text-left flex items-center gap-2">
+              <span>🔮</span> Lập Lá Số Bát Tự & Tra Cứu Vận Mệnh
+            </h2>
 
             <div class="grid grid-cols-3 gap-3 mb-3">
               <!-- Ngày sinh -->
@@ -154,20 +179,21 @@ const knowledgeTopics = [
               type="submit" 
               class="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all active:scale-98 cursor-pointer"
             >
-              🚀 Lập Lá Số & Phân Tích Bát Tự
+              🚀 Lập Lá Số & Phân Tích Bát Tự ngay
             </button>
           </form>
 
         </div>
 
-        <!-- Cột phải (5 cột): Khung ảnh Banner hình tròn xoay mượt -->
+        <!-- Cột phải (5 cột): Khung ảnh xoay mượt Thái Cực -->
         <div class="lg:col-span-5 flex justify-center relative">
           <div class="relative w-80 h-80 sm:w-96 sm:h-96 flex items-center justify-center">
             <div class="w-full h-full rounded-full overflow-hidden border-4 border-amber-500/40 shadow-2xl relative group">
               <img 
                 src="/images/banner.png?v=2" 
-                alt="Mệnh Lý Bát Tự" 
+                alt="Mệnh Lý Bát Tự Thái Cực" 
                 class="w-full h-full object-cover animate-[spin_30s_linear_infinite]"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop';"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
             </div>
@@ -178,21 +204,26 @@ const knowledgeTopics = [
     </div>
   </section>
 
-  <!-- CÔNG CỤ NỔI BẬT (8 Công cụ) -->
+  <!-- BỘ CÔNG CỤ NỔI BẬT (8 Công cụ chính) -->
   <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
       <h2 class="text-3xl font-black text-gray-900 dark:text-white">
         Công Cụ <span class="text-amber-600 dark:text-amber-500">Nổi Bật</span>
       </h2>
-      <p class="mt-2 text-gray-600 dark:text-gray-400">Trọn bộ công cụ tra cứu mệnh lý và phong thủy ứng dụng</p>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">Trọn bộ công cụ tra cứu mệnh lý và phong thủy ứng dụng hàng ngày</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {featuredTools.map((tool) => (
         <a 
           href={tool.link} 
-          class="group bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300 flex flex-col justify-between"
+          class="group relative bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300 flex flex-col justify-between"
         >
+          {tool.badge && (
+            <span class="absolute top-4 right-4 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+              {tool.badge}
+            </span>
+          )}
           <div>
             <div class="text-3xl mb-3 p-3 bg-amber-50 dark:bg-gray-900 rounded-xl inline-block border border-amber-200/50 dark:border-gray-700">
               {tool.icon}
@@ -212,26 +243,33 @@ const knowledgeTopics = [
     </div>
   </section>
 
-  <!-- FOOTER CHUẨN SITEMAP -->
+  <!-- FOOTER CHUẨN SITEMAP & THƯƠNG HIỆU -->
   <footer class="bg-gray-900 text-gray-300 pt-16 pb-12 border-t border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
         
-        <!-- Cột 1: Thông tin thương hiệu -->
+        <!-- Cột 1: Thương hiệu & Giới thiệu -->
         <div class="md:col-span-4">
           <div class="text-2xl font-black text-white mb-4">
             Mệnh Lý <span class="text-amber-500">.vn</span>
           </div>
           <p class="text-sm text-gray-400 leading-relaxed mb-6">
-            Hệ thống tra cứu Bát Tự, Tứ Trụ, Phong Thủy ứng dụng và Luận Giải Mệnh Lý tích hợp thuật toán AI hiện đại.
+            Hệ thống tra cứu Bát Tự, Tứ Trụ, Phong Thủy ứng dụng và Luận Giải Mệnh Lý tích hợp thuật toán AI hiện đại. Đồng hành cùng cuộc sống và sự nghiệp của bạn.
           </p>
+          <div class="flex items-center gap-3 text-xs text-amber-500 font-bold">
+            <span>✨ Uy Tín</span>
+            <span>•</span>
+            <span>🔮 Chính Xác</span>
+            <span>•</span>
+            <span>⚡ Tức Thời</span>
+          </div>
         </div>
 
-        <!-- Cột 2: 15 Công cụ -->
+        <!-- Cột 2: 15 Công cụ tra cứu -->
         <div class="md:col-span-4">
-          <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider border-b border-gray-800 pb-2">
+          <h3 class="text-white font-bold mb-4 uppercase text-sm tracking-wider border-b border-gray-800 pb-2">
             Công Cụ Tra Cứu (15)
-          </h4>
+          </h3>
           <div class="grid grid-cols-2 gap-2 text-xs">
             {allTools.map((t) => (
               <a href="#" class="hover:text-amber-400 transition-colors py-1">
@@ -241,14 +279,14 @@ const knowledgeTopics = [
           </div>
         </div>
 
-        <!-- Cột 3: 17 Hệ thống kiến thức -->
+        <!-- Cột 3: 17 Chủ đề Kiến thức -->
         <div class="md:col-span-4">
-          <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider border-b border-gray-800 pb-2">
-            Hệ Thống Kiến Thức (17)
-          </h4>
+          <h3 class="text-white font-bold mb-4 uppercase text-sm tracking-wider border-b border-gray-800 pb-2">
+            Kiến Thức Phong Thủy (17)
+          </h3>
           <div class="grid grid-cols-2 gap-2 text-xs">
             {knowledgeTopics.map((k) => (
-              <a href="#" class="hover:text-amber-400 transition-colors py-1">
+              <a href="/kien-thuc" class="hover:text-amber-400 transition-colors py-1">
                 • {k}
               </a>
             ))}
@@ -258,7 +296,7 @@ const knowledgeTopics = [
       </div>
 
       <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
-        © 2026 Mệnh Lý .vn. Tất cả quyền được bảo lưu.
+        © 2026 Mệnh Lý .vn. Tất cả quyền được bảo lưu. Thiết kế & Phát triển bởi Thầy Phong Thủy Vô Ưu.
       </div>
     </div>
   </footer>

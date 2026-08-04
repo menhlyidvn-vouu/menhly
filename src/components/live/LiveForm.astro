@@ -1,0 +1,217 @@
+---
+// src/components/live/LiveForm.astro
+---
+
+<div class="box-container">
+  <div class="badge-header">NHẬP THÔNG TIN</div>
+
+  <div class="persons-grid">
+    <!-- Cột Người 1 -->
+    <div class="person-card">
+      <div class="person-header">
+        <span class="person-title">👤 NGƯỜI 1</span>
+        <select class="cal-type-select" id="live-p1-cal">
+          <option value="duong">Dương</option>
+          <option value="am">Âm</option>
+        </select>
+      </div>
+      <div class="input-wrap">
+        <span class="icon">📅</span>
+        <input type="text" id="live-p1-dob" placeholder="Ngày sinh (dd/mm/yyyy)" value="15/05/1995" />
+      </div>
+      <div class="input-wrap">
+        <span class="icon">🕒</span>
+        <input type="text" id="live-p1-hour" placeholder="Giờ sinh (nếu có)" value="Ngọ (11h-13h)" />
+      </div>
+    </div>
+
+    <!-- Cột Người 2 -->
+    <div class="person-card">
+      <div class="person-header">
+        <span class="person-title">👤 NGƯỜI 2</span>
+        <select class="cal-type-select" id="live-p2-cal">
+          <option value="duong">Dương</option>
+          <option value="am">Âm</option>
+        </select>
+      </div>
+      <div class="input-wrap">
+        <span class="icon">📅</span>
+        <input type="text" id="live-p2-dob" placeholder="Ngày sinh (dd/mm/yyyy)" value="20/10/1998" />
+      </div>
+      <div class="input-wrap">
+        <span class="icon">🕒</span>
+        <input type="text" id="live-p2-hour" placeholder="Giờ sinh (nếu có)" value="Mão (05h-07h)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Tình trạng & Câu hỏi -->
+  <div class="rows-group">
+    <div class="row-item">
+      <span class="label">❤️ Tình trạng hiện tại</span>
+      <select id="live-status">
+        <option value="Đang tìm hiểu">Đang tìm hiểu</option>
+        <option value="Đang yêu nhau" selected>Đang yêu nhau</option>
+        <option value="Đang mâu thuẫn">Đang mâu thuẫn</option>
+        <option value="Sắp kết hôn">Sắp kết hôn</option>
+      </select>
+    </div>
+
+    <div class="row-item">
+      <span class="label">❓ Câu hỏi muốn giải đáp</span>
+      <input type="text" id="live-question" placeholder="Nhập câu hỏi của bạn..." value="Có hợp cưới năm nay không?" />
+    </div>
+  </div>
+
+  <!-- Nút Luận Giải Cam Neon -->
+  <button id="btn-live-submit" type="button">
+    <div class="btn-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1 0-16 4 4 0 0 1 0 8 4 4 0 0 0 0 8zm0-11a1 1 0 1 0-1-1 1 1 0 0 0 1 1zm0 8a1 1 0 1 0-1-1 1 1 0 0 0 1 1z"/>
+      </svg>
+    </div>
+    <span>LUẬN GIẢI</span>
+  </button>
+</div>
+
+<style>
+  .box-container {
+    background: #0B1120;
+    border: 1.5px solid rgba(255, 140, 0, 0.6);
+    border-radius: 12px;
+    padding: 8px 10px 10px 10px;
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 15px rgba(255, 140, 0, 0.2);
+    margin-bottom: 6px;
+  }
+  .badge-header {
+    background: linear-gradient(180deg, #1E1200 0%, #0B0A05 100%);
+    border: 1.5px solid #FFB800;
+    color: #FFB800;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 3px 20px;
+    clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
+    margin: -9px auto 8px auto;
+    width: fit-content;
+    text-transform: uppercase;
+  }
+  .persons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .person-card {
+    background: #050A14;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    padding: 6px;
+  }
+  .person-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .person-title {
+    font-size: 10px;
+    font-weight: 900;
+    color: #FF9900;
+  }
+  .cal-type-select {
+    background: #1E293B;
+    color: #FFB800;
+    border: 1px solid #FFB800;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 4px;
+    padding: 1px 3px;
+    outline: none;
+  }
+  .input-wrap {
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .input-wrap:last-child {
+    margin-bottom: 0;
+  }
+  .input-wrap .icon {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    opacity: 0.8;
+  }
+  .input-wrap input {
+    width: 100%;
+    background: #090E1A;
+    border: 1px solid #1E293B;
+    color: #FFF;
+    font-size: 10px;
+    padding: 5px 6px 5px 22px;
+    border-radius: 5px;
+    outline: none;
+  }
+  .rows-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .row-item {
+    display: flex;
+    align-items: center;
+    background: #050A14;
+    border: 1px solid #1E293B;
+    border-radius: 6px;
+    padding: 3px 6px;
+  }
+  .row-item .label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #CBD5E1;
+    width: 125px;
+    flex-shrink: 0;
+  }
+  .row-item select, .row-item input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #FFF;
+    font-size: 10px;
+    outline: none;
+  }
+  button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    background: linear-gradient(180deg, #FF5500 0%, #D02B00 100%);
+    border: 1.5px solid #FFB800;
+    border-radius: 10px;
+    color: #FFF;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 85, 0, 0.5);
+  }
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+</style>

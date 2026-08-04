@@ -1,0 +1,158 @@
+---
+// src/components/live/LiveResult.astro
+---
+
+<div class="result-box">
+  <div class="badge-header">KẾT QUẢ LUẬN GIẢI</div>
+
+  <div class="result-rows">
+    <!-- 1. CAN CHI (Hiển thị 2 tuổi) -->
+    <div class="res-row">
+      <div class="col-label">
+        <span class="icon">☯</span>
+        <span>CAN CHI</span>
+      </div>
+      <div class="col-value val-canchi" id="res-canchi">
+        Canh Tý ☯ Canh Thìn
+      </div>
+    </div>
+
+    <!-- 2. NGŨ HÀNH -->
+    <div class="res-row">
+      <div class="col-label">
+        <span class="icon">✡</span>
+        <span>NGŨ HÀNH</span>
+      </div>
+      <div class="col-value val-nguhanh" id="res-nguhanh">
+        Thổ & Kim (Tương Sinh)
+      </div>
+    </div>
+
+    <!-- 3. THIÊN CAN -->
+    <div class="res-row">
+      <div class="col-label">
+        <span class="icon">☁</span>
+        <span>THIÊN CAN</span>
+      </div>
+      <div class="col-value val-thiencan" id="res-thiencan">
+        Canh - Canh (Bình Hòa)
+      </div>
+    </div>
+
+    <!-- 4. ĐỊA CHI -->
+    <div class="res-row">
+      <div class="col-label">
+        <span class="icon">⭕</span>
+        <span>ĐỊA CHI</span>
+      </div>
+      <div class="col-value val-diachi" id="res-diachi">
+        Tý - Thìn (Tam Hợp - Cát)
+      </div>
+    </div>
+
+    <!-- 5. MỨC ĐỘ HÒA HỢP -->
+    <div class="res-row">
+      <div class="col-label">
+        <span class="icon">❤️</span>
+        <span>MỨC ĐỘ HÒA HỢP</span>
+      </div>
+      <div class="col-value val-rating">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="text-rating" id="res-rating">ĐẠI CÁT</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .result-box {
+    background: #0B1120;
+    border: 1.5px solid rgba(255, 184, 0, 0.6);
+    border-radius: 12px;
+    padding: 8px 10px;
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 15px rgba(255, 184, 0, 0.2);
+    margin-bottom: 6px;
+  }
+  .badge-header {
+    background: linear-gradient(180deg, #1E1200 0%, #0B0A05 100%);
+    border: 1.5px solid #FFB800;
+    color: #FFB800;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 3px 20px;
+    clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
+    margin: -9px auto 6px auto;
+    width: fit-content;
+    text-transform: uppercase;
+  }
+  .result-rows {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #050A14;
+  }
+  .res-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #1E293B;
+    min-height: 38px;
+  }
+  .res-row:last-child {
+    border-bottom: none;
+  }
+  .col-label {
+    width: 38%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-right: 1px solid #1E293B;
+    font-weight: 900;
+    font-size: 11px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .col-label .icon {
+    font-size: 13px;
+    color: #FFB800;
+  }
+  .col-value {
+    width: 62%;
+    text-align: center;
+    font-weight: 900;
+    padding: 4px;
+  }
+  /* Co cỡ chữ Can Chi vừa vặn 1 dòng khi hiển thị 2 người */
+  .val-canchi {
+    font-size: 15px;
+    color: #FFC700;
+    text-shadow: 0 0 10px rgba(255, 199, 0, 0.6);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .val-nguhanh {
+    font-size: 14px;
+    color: #22C55E;
+  }
+  .val-thiencan {
+    font-size: 14px;
+    color: #38BDF8;
+  }
+  .val-diachi {
+    font-size: 14px;
+    color: #A855F7;
+  }
+  .val-rating .stars {
+    font-size: 11px;
+    color: #FFB800;
+    letter-spacing: 1px;
+  }
+  .val-rating .text-rating {
+    font-size: 14px;
+    color: #FF5500;
+  }
+</style>

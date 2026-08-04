@@ -116,17 +116,49 @@ if (hasParams) {
         {hasParams && tru1 && tru2 && (
           <div class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
-                <div class="text-xs font-bold text-gray-400 uppercase">Tuổi Người 1</div>
-                <div class="text-xl font-black text-amber-600 mt-1">{tru1.name} (Năm {nam1})</div>
-                <div class="text-xs text-gray-500 mt-1">Mệnh {napAm1} • Cung {cungPhi1.name}</div>
+              
+              <!-- THÔNG TIN NGƯỜI 1 -->
+              <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm text-center">
+                <div class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+                  THÔNG TIN NGƯỜI 1 ({gioiTinh1 === 'nam' ? 'NAM' : 'NỮ'})
+                </div>
+                <div class="text-2xl font-black text-gray-900 dark:text-white mt-1">
+                  {tru1.name} ({nam1})
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700/60 text-xs space-y-1.5 text-left">
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-500 dark:text-gray-400">🌿 Nạp Âm (Bản Mệnh):</span>
+                    <strong class="text-gray-900 dark:text-gray-100">{napAm1}</strong>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-500 dark:text-gray-400">🧭 Cung Phi ({gioiTinh1 === 'nam' ? 'Nam' : 'Nữ'}):</span>
+                    <strong class="text-amber-600 dark:text-amber-400">Cung {cungPhi1.name} {cungPhi1.element ? `(Hành ${cungPhi1.element})` : ''}</strong>
+                  </div>
+                </div>
               </div>
 
-              <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 text-center">
-                <div class="text-xs font-bold text-gray-400 uppercase">Tuổi Người 2</div>
-                <div class="text-xl font-black text-amber-600 mt-1">{tru2.name} (Năm {nam2})</div>
-                <div class="text-xs text-gray-500 mt-1">Mệnh {napAm2} • Cung {cungPhi2.name}</div>
+              <!-- THÔNG TIN NGƯỜI 2 -->
+              <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm text-center">
+                <div class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+                  THÔNG TIN NGƯỜI 2 ({gioiTinh2 === 'nam' ? 'NAM' : 'NỮ'})
+                </div>
+                <div class="text-2xl font-black text-gray-900 dark:text-white mt-1">
+                  {tru2.name} ({nam2})
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700/60 text-xs space-y-1.5 text-left">
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-500 dark:text-gray-400">🌿 Nạp Âm (Bản Mệnh):</span>
+                    <strong class="text-gray-900 dark:text-gray-100">{napAm2}</strong>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-500 dark:text-gray-400">🧭 Cung Phi ({gioiTinh2 === 'nam' ? 'Nam' : 'Nữ'}):</span>
+                    <strong class="text-amber-600 dark:text-amber-400">Cung {cungPhi2.name} {cungPhi2.element ? `(Hành ${cungPhi2.element})` : ''}</strong>
+                  </div>
+                </div>
               </div>
+
             </div>
 
             <!-- KHỐI THẦY LUẬN GIẢI CHI TIẾT -->
